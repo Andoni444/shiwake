@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Kalkulator Box Sortir</title>
+<title>KALKULATOR SHIWAKE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -241,7 +241,7 @@
 <body>
 <main class="wrap">
   <div class="top">
-    <h1>Hitung box <span>sortir</span></h1>
+    <h1>KALKULATOR <span>SHIWAKE</span></h1>
     <p>Kalkulator buat kerjaan + latihan hitung tanpa kalkulator, dalam satu halaman. Contoh: <strong>7.000 barang, isi 20 → 350 box</strong>.</p>
   </div>
 
@@ -330,7 +330,7 @@
 
   <!-- ============ LATIHAN / KUIS ============ -->
   <div class="panel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden>
-    <p style="margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5">Tes hitung manual kayak di tempat kerja — <strong style="color:var(--text)">tanpa kalkulator</strong>. Semua soal totalnya <strong style="color:var(--text)">di bawah 1.000</strong>. Jawab: butuh berapa box, dan box terakhir isinya berapa.</p>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5">Tes hitung manual kayak di tempat kerja — <strong style="color:var(--text)">tanpa kalkulator</strong>. Semua soal totalnya <strong style="color:var(--text)">di bawah 1.000</strong>. Jawab pakai format <strong style="color:var(--text)">jumlah box + hanpa</strong> — contoh: 101 barang, isi 20 → <strong style="color:var(--text)">5 box dan 1 hanpa</strong>. Kalau jawabanmu benar, langsung terdeteksi otomatis dan soalnya ganti sendiri ke soal berikutnya — nggak perlu tekan tombol apa pun.</p>
 
     <div class="q-label">Level soal</div>
     <div class="pills" role="group" aria-label="Pilih level">
@@ -373,7 +373,7 @@
       </div>
       <div id="quizBody">
         <div class="question">
-          <p class="prompt">Ada barang mau disortir ke box. Hitung di kepala dulu, baru isi jawabannya.</p>
+          <p class="prompt">Ada barang mau disortir ke box. Hitung di kepala, lalu tulis hasilnya sebagai box penuh + hanpa.</p>
           <div class="numbers">
             <div class="numbox"><b id="quizTotalNum">847</b><span>Total Barang</span></div>
             <div class="vs">÷</div>
@@ -382,24 +382,23 @@
           <p class="q-formula" id="quizFormula">847 barang ÷ 20 per box = ?</p>
         </div>
         <div class="boxviz">
-          <div class="boxviz-label">Bayangin box terakhirnya — ada berapa slot?</div>
+          <div class="boxviz-label">Bayangin 1 box-nya — ada berapa slot?</div>
           <div class="q-dots" id="quizDots"></div>
         </div>
         <form class="q-form" id="answerForm" autocomplete="off">
           <div class="q-field">
-            <label for="inputBoxes">TOTAL BOX DIBUTUHKAN <small>Termasuk box terakhir</small></label>
-            <input id="inputBoxes" type="number" inputmode="numeric" min="1" placeholder="?" />
+            <label for="inputBoxes">JUMLAH BOX <small>Box yang penuh saja</small></label>
+            <input id="inputBoxes" type="number" inputmode="numeric" min="0" placeholder="?" />
           </div>
           <div class="q-field">
-            <label for="inputLast">ISI BOX TERAKHIR <small>Kalau pas penuh, isi = isi per box</small></label>
+            <label for="inputLast">HANPA <small>Sisa di luar box penuh — 0 kalau pas</small></label>
             <input id="inputLast" type="number" inputmode="numeric" min="0" placeholder="?" />
           </div>
-          <p class="q-hint">💡 Trik: cari kelipatan terdekat dulu. Misal 16 × 50 = 800, baru hitung sisanya.</p>
+          <p class="q-hint">✍️ Tulis dua-duanya — kalau benar, <b>otomatis terdeteksi &amp; langsung ganti soal</b> berikutnya. Contoh: 101 ÷ 20 = <b>5 box + 1 hanpa</b>. Trik: cari kelipatan terdekat dulu, sisanya itu hanpanya.</p>
         </form>
         <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
         <div class="q-actions">
           <button class="q-btn q-btn-ghost" id="btnSkip" type="button">Lewati</button>
-          <button class="q-btn q-btn-primary" id="btnCheck" type="button">Cek Jawaban ✓</button>
           <button class="q-btn q-btn-dark" id="btnNext" type="button" hidden>Soal Berikutnya →</button>
         </div>
       </div>
@@ -423,11 +422,11 @@
       <ul>
         <li><b>Pecah angkanya.</b> 847 ÷ 16 → hitung 16 × 50 = 800 dulu, sisanya tinggal 47.</li>
         <li><b>Lanjut dari sisa.</b> 47 ÷ 16 = 2 box (32), sisa 15. Jadi 50 + 2 = 52 box penuh.</li>
-        <li><b>Sisa = box tambahan.</b> Kalau masih ada sisa (15), berarti butuh <b>+1 box</b> lagi → total 53 box, box terakhir isi 15.</li>
-        <li><b>Kalau pas habis</b> (sisa 0), box terakhir isinya penuh = sama dengan isi per box.</li>
+        <li><b>Sisa = hanpa.</b> Sisa 15 itu bukan box — itu <b>hanpa</b>-nya. Jadi jawabannya: <b>52 box + 15 hanpa</b>.</li>
+        <li><b>Kalau pas habis</b> (sisa 0), hanpanya <b>0</b> — contoh 100 ÷ 20 = 5 box + 0 hanpa.</li>
       </ul>
     </section>
-    <p class="foot">Soal dibuat acak tiap ronde • Total selalu di bawah 1.000 • Isi per box kuis bisa diatur di atas — default 20, atau pilih Acak buat campur 12–40</p>
+    <p class="foot">Soal dibuat acak tiap ronde • Total selalu di bawah 1.000 • Jawaban format box + hanpa, dicek otomatis — benar langsung ganti soal sendiri • Isi per box kuis bisa diatur di atas — default 20, atau pilih Acak buat campur 12–40</p>
   </div>
 </main>
 
@@ -584,7 +583,7 @@
     var TOTAL_Q = 10;
     var level = 'campur';
     var quizCap = 20; // default 20 — angka, atau 'campur' untuk acak dari CAPS
-    var state = { qIndex:0, score:0, streak:0, bestStreak:0, answered:0, correctCount:0, current:null, checked:false, startTime:null, qStart:null, timerInt:null, totalElapsed:0 };
+    var state = { qIndex:0, score:0, streak:0, bestStreak:0, answered:0, correctCount:0, current:null, checked:false, startTime:null, qStart:null, timerInt:null, totalElapsed:0, autoTimer:null };
     var el = {
       total: document.getElementById('quizTotalNum'),
       cap: document.getElementById('quizCapNum'),
@@ -593,7 +592,6 @@
       boxes: document.getElementById('inputBoxes'),
       last: document.getElementById('inputLast'),
       feedback: document.getElementById('feedback'),
-      btnCheck: document.getElementById('btnCheck'),
       btnNext: document.getElementById('btnNext'),
       btnSkip: document.getElementById('btnSkip'),
       btnRestart: document.getElementById('btnRestart'),
@@ -632,7 +630,7 @@
       var rem = total % cap;
       var need = rem===0 ? full : full+1;
       var lastFill = rem===0 ? cap : rem;
-      return { total:total, cap:cap, full:full, rem:rem, need:need, lastFill:lastFill };
+      return { total:total, cap:cap, full:full, rem:rem, hanpa:rem, need:need, lastFill:lastFill };
     }
     function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
     function fmtTime(sec){ var m=Math.floor(sec/60), s=sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
@@ -650,25 +648,27 @@
       var restFull=p.full-tens;
       if(restFull>0){ steps.push(p.cap+' × '+restFull+' = '+fmt(p.cap*restFull)+'  →  sisa '+p.rem); }
       else if(tens===0 && p.full>0){ steps.push(p.cap+' × '+p.full+' = '+fmt(p.cap*p.full)+'  →  sisa '+p.rem); }
-      if(p.rem===0){ steps.push('Sisa 0 → pas penuh, tidak perlu box tambahan'); } else { steps.push('Sisa '+p.rem+' → butuh 1 box lagi buat sisanya'); }
+      if(p.rem===0){ steps.push('Sisa 0 → pas penuh, hanpa 0'); } else { steps.push('Sisa '+p.rem+' → itu hanpanya, bukan box penuh'); }
       return steps;
     }
     function showFeedback(ok,p,userBoxes,userLast){
       var steps=buildSteps(p);
-      var stepsHtml='<div class="steps"><div class="steps-title">Cara hitungnya</div><ol>'+steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><div class="result-line">= '+p.full+' box penuh + '+(p.rem?'1 box isi '+p.lastFill:'pas')+' → total '+p.need+' box, terakhir isi '+p.lastFill+'</div></div>';
+      var resultLine = p.rem===0 ? ('= '+p.full+' box + 0 hanpa (pas penuh)') : ('= '+p.full+' box + '+p.hanpa+' hanpa');
+      var stepsHtml='<div class="steps"><div class="steps-title">Cara hitungnya</div><ol>'+steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><div class="result-line">'+resultLine+'</div></div>';
       if(ok){
         var praises=['Betul! 🎉','Pas banget!','Nah, gitu dong!','Keren, tanpa kalkulator!','Tepat!'];
+        var autoNote = (state.qIndex+1>=TOTAL_Q) ? 'Otomatis lanjut ke hasil…' : 'Otomatis lanjut ke soal berikutnya…';
         el.feedback.className='feedback show ok';
-        el.feedback.innerHTML='<h3>'+praises[randInt(0,praises.length-1)]+'</h3><p>'+fmt(p.total)+' ÷ '+p.cap+' = <b>'+p.need+' box</b>, box terakhir isi <b>'+p.lastFill+'</b>.</p>'+stepsHtml;
+        el.feedback.innerHTML='<h3>'+praises[randInt(0,praises.length-1)]+'</h3><p>'+fmt(p.total)+' ÷ '+p.cap+' = <b>'+p.full+' box</b> dan <b>'+p.hanpa+' hanpa</b>.</p>'+stepsHtml+'<p style="margin-top:10px;font-size:12.5px;font-weight:700">⏭ '+autoNote+'</p>';
       } else {
         var parts=[];
-        if(userBoxes!==p.need) parts.push('total box seharusnya <b>'+p.need+'</b> (kamu jawab '+(isNaN(userBoxes)?'—':userBoxes)+')');
-        if(userLast!==p.lastFill) parts.push('isi box terakhir seharusnya <b>'+p.lastFill+'</b> (kamu jawab '+(isNaN(userLast)?'—':userLast)+')');
-        if(parts.length===0) parts.push('Jawaban: <b>'+p.need+' box</b>, box terakhir isi <b>'+p.lastFill+'</b>');
+        if(userBoxes!==p.full) parts.push('jumlah box seharusnya <b>'+p.full+'</b> (kamu jawab '+(isNaN(userBoxes)?'—':userBoxes)+')');
+        if(userLast!==p.hanpa) parts.push('hanpa seharusnya <b>'+p.hanpa+'</b> (kamu jawab '+(isNaN(userLast)?'—':userLast)+')');
+        if(parts.length===0) parts.push('Jawaban: <b>'+p.full+' box</b> dan <b>'+p.hanpa+' hanpa</b>');
         el.feedback.className='feedback show no';
         el.feedback.innerHTML='<h3>Belum tepat ✕</h3><p>'+parts.join(' • ')+'.</p>'+stepsHtml;
       }
-      renderDots(p.cap, p.lastFill);
+      renderDots(p.cap, p.rem===0 ? p.cap : p.hanpa);
     }
     function updateStats(){
       el.score.textContent=state.correctCount;
@@ -687,7 +687,11 @@
         el.timer.textContent='⏱ '+fmtTime(sec);
       },500);
     }
+    function clearAutoAdvance(){
+      if(state.autoTimer){ clearTimeout(state.autoTimer); state.autoTimer=null; }
+    }
     function loadQuestion(){
+      clearAutoAdvance();
       state.current=newProblem(); state.checked=false; var p=state.current;
       el.total.textContent=fmt(p.total); el.cap.textContent=p.cap;
       el.formula.textContent=fmt(p.total)+' barang ÷ '+p.cap+' per box = ?';
@@ -695,27 +699,49 @@
       el.boxes.value=''; el.last.value=''; el.boxes.className=''; el.last.className='';
       el.boxes.disabled=false; el.last.disabled=false;
       el.feedback.className='feedback'; el.feedback.innerHTML='';
-      el.btnCheck.hidden=false; el.btnSkip.hidden=false; el.btnNext.hidden=true;
+      el.btnSkip.hidden=false; el.btnNext.hidden=true;
       renderDots(p.cap,null); updateStats(); startTimer();
     }
-    function checkAnswer(){
-      if(state.checked) return;
-      var ub=parseInt(el.boxes.value,10); var ul=parseInt(el.last.value,10);
-      if(isNaN(ub)||isNaN(ul)){ el.feedback.className='feedback show no'; el.feedback.innerHTML='<h3>Isi dua-duanya dulu ya</h3><p>Total box dan isi box terakhir harus diisi biar bisa dicek.</p>'; return; }
-      var p=state.current; var okBoxes=ub===p.need; var okLast=ul===p.lastFill; var ok=okBoxes&&okLast;
-      el.boxes.classList.toggle('correct',okBoxes); el.boxes.classList.toggle('wrong',!okBoxes);
-      el.last.classList.toggle('correct',okLast); el.last.classList.toggle('wrong',!okLast);
+    function finishAnswer(ok,ub,ul){
+      clearAutoAdvance();
+      var p=state.current;
+      el.boxes.classList.toggle('correct',ub===p.full); el.boxes.classList.toggle('wrong',ub!==p.full);
+      el.last.classList.toggle('correct',ul===p.hanpa); el.last.classList.toggle('wrong',ul!==p.hanpa);
       el.boxes.disabled=true; el.last.disabled=true;
       state.answered++;
       if(ok){ state.correctCount++; state.streak++; if(state.streak>state.bestStreak) state.bestStreak=state.streak; } else { state.streak=0; }
       state.totalElapsed+=Math.floor((Date.now()-state.qStart)/1000);
       if(state.timerInt) clearInterval(state.timerInt);
       state.checked=true; showFeedback(ok,p,ub,ul);
-      el.btnCheck.hidden=true; el.btnSkip.hidden=true; el.btnNext.hidden=false;
+      el.btnSkip.hidden=true; el.btnNext.hidden=false;
       el.btnNext.textContent=(state.qIndex+1>=TOTAL_Q)?'Lihat Hasil →':'Soal Berikutnya →';
       updateStats(); el.bar.style.width=Math.round((state.qIndex+1)/TOTAL_Q*100)+'%';
+      if(ok){
+        // Jawaban benar → otomatis ganti soal setelah jeda singkat buat lihat feedback.
+        // Tombol "Soal Berikutnya" tetap bisa ditekan buat yang mau lebih cepat.
+        state.autoTimer=setTimeout(function(){ state.autoTimer=null; nextQuestion(); }, 2500);
+      }
+    }
+    function checkAnswer(){
+      if(state.checked) return;
+      var ub=parseInt(el.boxes.value,10); var ul=parseInt(el.last.value,10);
+      if(isNaN(ub)||isNaN(ul)){ el.feedback.className='feedback show no'; el.feedback.innerHTML='<h3>Isi dua-duanya dulu ya</h3><p>Jumlah box dan hanpa harus diisi dua-duanya.</p>'; return; }
+      var p=state.current; finishAnswer(ub===p.full && ul===p.hanpa, ub, ul);
+    }
+    function tryAutoCheck(){
+      if(state.checked || !state.current) return;
+      // Jangan ganggu pas feedback "isi dua-duanya" lagi tampil gara-gara Enter kosong
+      if(el.boxes.value==='' || el.last.value==='') return;
+      var ub=parseInt(el.boxes.value,10); var ul=parseInt(el.last.value,10);
+      if(isNaN(ub)||isNaN(ul)) return;
+      var p=state.current;
+      // Live hint: tandai kolom yang sudah benar, tanpa mengunci / menghukum yang belum
+      el.boxes.classList.toggle('correct',ub===p.full);
+      el.last.classList.toggle('correct',ul===p.hanpa);
+      if(ub===p.full && ul===p.hanpa){ finishAnswer(true,ub,ul); }
     }
     function nextQuestion(){
+      clearAutoAdvance();
       if(state.qIndex+1>=TOTAL_Q){ showResult(); return; }
       state.qIndex++; loadQuestion(); window.scrollTo({top:0,behavior:'smooth'});
     }
@@ -724,10 +750,10 @@
       var p=state.current; state.answered++; state.streak=0;
       state.totalElapsed+=Math.floor((Date.now()-state.qStart)/1000);
       if(state.timerInt) clearInterval(state.timerInt);
-      state.checked=true; el.boxes.value=p.need; el.last.value=p.lastFill; el.boxes.disabled=true; el.last.disabled=true;
+      state.checked=true; el.boxes.value=p.full; el.last.value=p.hanpa; el.boxes.disabled=true; el.last.disabled=true;
       showFeedback(false,p,NaN,NaN);
       var h=el.feedback.querySelector('h3'); if(h) h.textContent='Dilewati — ini jawabannya';
-      el.btnCheck.hidden=true; el.btnSkip.hidden=true; el.btnNext.hidden=false;
+      el.btnSkip.hidden=true; el.btnNext.hidden=false;
       el.btnNext.textContent=(state.qIndex+1>=TOTAL_Q)?'Lihat Hasil →':'Soal Berikutnya →';
       updateStats(); el.bar.style.width=Math.round((state.qIndex+1)/TOTAL_Q*100)+'%';
     }
@@ -747,11 +773,13 @@
       window.scrollTo({top:0,behavior:'smooth'});
     }
     function restart(){
-      state={qIndex:0,score:0,streak:0,bestStreak:0,answered:0,correctCount:0,current:null,checked:false,startTime:Date.now(),qStart:null,timerInt:null,totalElapsed:0};
+      clearAutoAdvance();
+      state={qIndex:0,score:0,streak:0,bestStreak:0,answered:0,correctCount:0,current:null,checked:false,startTime:Date.now(),qStart:null,timerInt:null,totalElapsed:0,autoTimer:null};
       el.quizBody.style.display=''; el.quizHead.style.display=''; el.resultPanel.classList.remove('show');
       loadQuestion();
     }
-    el.btnCheck.addEventListener('click',checkAnswer);
+    el.boxes.addEventListener('input',tryAutoCheck);
+    el.last.addEventListener('input',tryAutoCheck);
     el.btnNext.addEventListener('click',nextQuestion);
     el.btnSkip.addEventListener('click',skipQuestion);
     el.btnRestart.addEventListener('click',restart);
