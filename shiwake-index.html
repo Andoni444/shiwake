@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>KALKULATOR SHIWAKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f0ff;
+    --surface:#ffffff;
+    --surface-2:#ede9fe;
+    --text:#24123f;
+    --muted:#6f6390;
+    --border:#ddd0fa;
+    --accent:#7c3aed;
+    --accent-hover:#6d28d9;
+    --accent-soft:#ede9fe;
+    --accent-text:#ffffff;
+    --result-bg:#5b21b6;
+    --result-bg2:#4c1d95;
+    --result-text:#ffffff;
+    --result-muted:#d8ccff;
+    --chip-bg:#ffffff;
+    --chip-active-bg:#7c3aed;
+    --chip-active-text:#ffffff;
+    --input-bg:#faf8ff;
+    --success:#15803d;
+    --teal:#0f766e;
+    --teal-soft:#ccfbf1;
+    --red:#dc2626;
+    --red-soft:#fee2e2;
+    --tab-bg:#e9e2ff;
+    --tab-active:#7c3aed;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#130c24;
+      --surface:#1f1538;
+      --surface-2:#2b1d4f;
+      --text:#f5f2ff;
+      --muted:#b3a6d6;
+      --border:#382a5e;
+      --accent:#a78bfa;
+      --accent-hover:#c4b5fd;
+      --accent-soft:#2e1f52;
+      --accent-text:#1a0f33;
+      --result-bg:#7c3aed;
+      --result-bg2:#6d28d9;
+      --result-text:#ffffff;
+      --result-muted:#e9e2ff;
+      --chip-bg:#1f1538;
+      --chip-active-bg:#a78bfa;
+      --chip-active-text:#1a0f33;
+      --input-bg:#170f2b;
+      --success:#4ade80;
+      --teal:#2dd4bf;
+      --teal-soft:#123b36;
+      --red:#fca5a5;
+      --red-soft:#451f27;
+      --tab-bg:#241842;
+      --tab-active:#7c3aed;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 16px 36px}
+  @media(min-width:640px){.wrap{padding:32px 20px 48px}}
+
+  .top{margin-bottom:16px}
+  .top h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
+  .top h1 span{color:var(--accent)}
+  .top p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+  .top p strong{color:var(--text)}
+  .lang-switch{display:inline-flex;background:var(--tab-bg);border:1px solid var(--border);border-radius:999px;padding:4px;gap:4px;margin-top:14px}
+  .lang-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:800;padding:5px 13px 5px 10px;border-radius:999px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:7px;line-height:1}
+  .lang-btn .flag{font-size:22px;line-height:1;display:inline-block}
+  .lang-btn .code{font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.9}
+  .lang-btn[aria-pressed="true"]{background:var(--tab-active);color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.3)}
+
+  /* TABS */
+  .tabs{display:flex;background:var(--tab-bg);border:1px solid var(--border);border-radius:999px;padding:5px;gap:5px;margin:18px 0 18px}
+  .tab{flex:1;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:15px;font-weight:800;padding:10px 12px;border-radius:999px;cursor:pointer;min-height:48px}
+  .tab[aria-selected="true"]{background:var(--tab-active);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
+  @media(prefers-color-scheme:dark){.tab[aria-selected="true"]{color:#fff}}
+  .panel[hidden]{display:none !important}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px}
+  @media(min-width:640px){.card{padding:22px}}
+
+  .label{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .label span:last-child{text-transform:none;letter-spacing:0;font-weight:500}
+  .field{margin-bottom:20px}
+  .field:last-child{margin-bottom:0}
+  .input-row{display:flex;gap:8px}
+  .stepper{width:52px;flex:0 0 52px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:22px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+  .stepper:active{transform:scale(.97)}
+  .main-input{flex:1;min-width:0;width:100%;background:var(--input-bg);border:1.5px solid var(--border);border-radius:14px;padding:10px 14px;font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--text);font-family:inherit;font-variant-numeric:tabular-nums;outline:none}
+  .main-input:focus{border-color:var(--accent);background:var(--surface)}
+  .main-input.small{font-size:24px}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .quick-add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .quick-add button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .quick-add button:active{background:var(--surface-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{min-height:44px;min-width:52px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--chip-bg);color:var(--text);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;font-variant-numeric:tabular-nums}
+  .chip.active{background:var(--chip-active-bg);color:var(--chip-active-text);border-color:var(--chip-active-bg)}
+  .chip-custom{border-style:dashed;font-size:14px}
+  .chip-custom.active{border-style:solid}
+  .chip:active{transform:scale(.97)}
+  .divider{height:1px;background:var(--border);margin:20px -18px}
+  @media(min-width:640px){.divider{margin:22px -22px}}
+
+  /* CALC RESULT */
+  .result{margin-top:16px;background:linear-gradient(160deg,var(--result-bg),var(--result-bg2));color:var(--result-text);border-radius:20px;padding:20px;overflow:hidden;position:relative}
+  .result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .result-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--result-muted)}
+  .result-big{font-size:64px;line-height:.95;font-weight:800;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums}
+  .result-big small{font-size:22px;font-weight:700;letter-spacing:0;color:var(--result-muted)}
+  @media(min-width:480px){.result-big{font-size:76px}}
+  .badge{flex-shrink:0;font-size:12px;font-weight:700;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap;margin-top:2px}
+  .badge.pas{background:#fff;color:#5b21b6}
+  .formula{margin-top:14px;font-size:21px;font-weight:700;color:#fff;line-height:1.35;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .formula strong{color:#fff;font-size:23px;font-weight:800}
+  @media(min-width:480px){.formula{font-size:23px}.formula strong{font-size:25px}}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .detail{background:#ffffff;color:#24123f;border:none;border-radius:16px;padding:16px 14px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  .detail dt{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7c3aed;margin:0;line-height:1.3}
+  .detail dd{margin:8px 0 0;font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#24123f}
+  .detail dd small{font-size:14px;font-weight:700;color:#6f6390}
+  .detail p{margin:6px 0 0;font-size:13px;font-weight:600;line-height:1.4;color:#6f6390}
+  .lastbox{margin-top:16px;background:rgba(255,255,255,.10);border-radius:14px;padding:14px}
+  .lastbox-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600}
+  .lastbox-head span:last-child{color:var(--result-muted);font-weight:500;text-align:right}
+  .bar{height:10px;background:rgba(255,255,255,.20);border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar-fill{height:100%;background:#fff;border-radius:999px;transition:width .25s ease;min-width:0}
+  .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .dot{width:14px;height:14px;border-radius:50%;background:#fff;flex:0 0 auto}
+  .dot.empty{background:transparent;border:1.5px dashed rgba(255,255,255,.55)}
+  .lastbox-note{margin-top:10px;font-size:13px;line-height:1.5;color:var(--result-muted)}
+  .lastbox-note strong{color:#fff}
+  .actions{display:flex;gap:8px;margin-top:14px}
+  .btn{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--border);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn-ghost{background:var(--surface);color:var(--text)}
+  .btn:active{transform:scale(.99)}
+  .copied{font-size:13px;text-align:center;color:var(--success);font-weight:600;min-height:20px;margin-top:8px}
+  .hint{margin-top:16px;font-size:13px;line-height:1.6;color:var(--muted);text-align:center;padding:0 8px}
+  .empty{padding:18px 0 4px;text-align:center;color:var(--result-muted);font-size:14px;line-height:1.6}
+
+  /* QUIZ */
+  .q-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);margin:4px 0 8px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{border:1.5px solid var(--border);background:var(--surface);color:var(--text);padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;min-height:44px}
+  .pill[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .pill small{font-weight:600;opacity:.75;font-size:12px;margin-left:4px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+  .stat span{display:block;margin-top:5px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .progress{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:14px}
+  .progress i{display:block;height:100%;background:var(--accent);width:0%;transition:width .35s ease;border-radius:999px}
+  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;margin-top:6px}
+  .qcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;margin-top:16px;overflow:hidden}
+  .card-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px dashed var(--border)}
+  .card-head .qno{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .timer{font-size:13px;font-weight:700;background:var(--surface-2);padding:6px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .question{padding:22px 18px 6px;text-align:center}
+  .question .prompt{font-size:15px;color:var(--muted);line-height:1.5;margin:0 0 12px}
+  .numbers{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:6px 0 8px;flex-wrap:wrap}
+  .numbox{flex:1;min-width:120px;max-width:210px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:16px;padding:16px 10px 14px}
+  .numbox.accent{background:var(--accent-soft);border-color:var(--accent)}
+  .numbox b{display:block;font-size:42px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .numbox span{display:block;margin-top:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .numbox.accent span{color:var(--accent)}
+  .vs{align-self:center;font-weight:800;font-size:20px;color:var(--muted)}
+  .q-formula{font-size:13px;color:var(--muted);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+  .boxviz{padding:10px 18px 4px}
+  .boxviz-label{font-size:12px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:8px}
+  .q-dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:360px;margin:0 auto;min-height:22px}
+  .q-dot{width:18px;height:18px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border)}
+  .q-dot.filled{background:var(--accent);border-color:var(--accent)}
+  .q-dot.empty-hint{background:transparent;border-style:dashed}
+  .q-form{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .q-field label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:7px;line-height:1.3}
+  .q-field label small{display:block;font-weight:600;color:var(--muted);letter-spacing:0;text-transform:none;font-size:11px;margin-top:2px}
+  .q-field input{width:100%;font-size:24px;font-weight:700;text-align:center;padding:12px 8px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);outline:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .q-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .q-field input.correct{border-color:var(--teal);background:var(--teal-soft)}
+  .q-field input.wrong{border-color:var(--red);background:var(--red-soft)}
+  .q-hint{grid-column:1/-1;font-size:12.5px;color:var(--muted);text-align:center;margin:0;line-height:1.5}
+  .q-hint b{color:var(--text)}
+  .q-actions{padding:0 18px 18px;display:flex;gap:10px}
+  .q-btn{flex:1;border-radius:12px;border:1.5px solid transparent;font-weight:800;font-size:15px;cursor:pointer;padding:0 16px;font-family:inherit;min-height:48px}
+  .q-btn-primary{background:var(--accent);color:#fff}
+  .q-btn-ghost{background:transparent;border-color:var(--border);color:var(--text);flex:0 0 auto;padding:0 18px}
+  .q-btn-dark{background:var(--text);color:var(--bg)}
+  .q-btn[hidden]{display:none !important}
+  .feedback{margin:0 18px 18px;border-radius:14px;padding:16px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--teal-soft);border:1px solid var(--teal)}
+  .feedback.no{background:var(--red-soft);border:1px solid var(--red)}
+  .feedback h3{margin:0 0 6px;font-size:16px}
+  .feedback.ok h3{color:var(--teal)}
+  .feedback.no h3{color:var(--red)}
+  .feedback p{margin:0;font-size:14px;line-height:1.6}
+  .steps{margin:12px 0 0;padding:12px 14px;background:var(--surface);border-radius:10px;border:1px solid var(--border)}
+  .steps .steps-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .steps ol{margin:0;padding-left:18px;font-size:13.5px;line-height:1.9;font-variant-numeric:tabular-nums}
+  .steps .result-line{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:13.5px;font-weight:700}
+  .q-result{display:none;text-align:center;padding:32px 22px 28px}
+  .q-result.show{display:block}
+  .q-result .big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.04em}
+  .q-result .big span{color:var(--accent);font-size:28px}
+  .q-result h2{margin:12px 0 6px;font-size:22px}
+  .q-result p{color:var(--muted);line-height:1.6;margin:0 auto;max-width:420px;font-size:14.5px}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0;text-align:left}
+  .quiz-cap-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .quiz-cap-row label{font-size:13px;font-weight:700;color:var(--muted)}
+  .quiz-cap-input{width:110px;font-size:18px;font-weight:700;text-align:center;padding:10px 8px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);outline:none;font-family:inherit;font-variant-numeric:tabular-nums;min-height:44px}
+  .quiz-cap-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .quiz-cap-info{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+  .quiz-cap-info strong{color:var(--text)}
+  .q-result .q-actions{padding:0}
+  .tips{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px}
+  .tips h3{margin:0 0 10px;font-size:15px}
+  .tips ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.7}
+  .tips ul b{color:var(--text)}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px;line-height:1.6}
+
+  /* MODE WAKTU, SKOR & LEADERBOARD */
+  .timer{font-size:15px;padding:8px 14px}
+  .timer.low{background:var(--red-soft);color:var(--red);animation:lowblink 1s steps(2,start) infinite}
+  @keyframes lowblink{50%{opacity:.55}}
+  .q-ready{text-align:center;padding:36px 22px 32px}
+  .q-ready[hidden]{display:none !important}
+  .ready-clock{font-size:68px;font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .ready-clock span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:10px}
+  .q-ready h2{margin:16px 0 20px;font-size:22px}
+  .ready-btn{min-width:220px;font-size:17px;min-height:54px}
+  .q-result .result-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .q-result .big{margin-top:6px}
+  .save-form{margin:6px 0 16px;text-align:left}
+  .save-form label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}
+  .save-row{display:flex;gap:8px}
+  .save-row input{flex:1;min-width:0;font-size:17px;font-weight:700;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);outline:none;font-family:inherit;min-height:48px}
+  .save-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .save-row .q-btn{flex:0 0 auto}
+  .save-note{font-size:13px;color:var(--success);font-weight:600;min-height:18px;margin:8px 0 0}
+  .save-note.error{color:var(--red)}
+  .board{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px}
+  .board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .board h3{margin:0;font-size:16px}
+  .board-online{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal);white-space:nowrap}
+  .board-online.offline{background:var(--red-soft);color:var(--red)}
+  .board-online.loading{background:var(--surface-2);color:var(--muted)}
+  .board-status{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0 0}
+  .board-status.error{color:var(--red);font-weight:600}
+  .board-mode-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 0;font-weight:600}
+  .board-refresh{margin-top:12px;width:100%}
+  .board-empty{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
+  .board-list{list-style:none;margin:6px 0 0;padding:0}
+  .board-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-top:8px;background:var(--input-bg)}
+  .board-row.new{border-color:var(--accent);background:var(--accent-soft)}
+  .board-rank{font-weight:800;font-size:15px;width:26px;text-align:center;flex:0 0 auto;font-variant-numeric:tabular-nums}
+  .board-main{flex:1;min-width:0}
+  .board-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .board-meta{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+  .board-score{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
+  .board-score small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .board-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+  .board-mode{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.ready-clock{font-size:56px}}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+  /* LOW SCORE POP-UP */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(19,12,36,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+  .modal-backdrop.show{display:flex}
+  .modal-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px 24px 24px;text-align:center;max-width:380px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .modal-card .modal-emoji{font-size:40px;line-height:1}
+  .modal-card p{font-size:25px;font-weight:800;line-height:1.35;letter-spacing:-.01em;margin:14px 0 22px;color:var(--text)}
+  .modal-card .q-btn{width:100%}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <h1>KALKULATOR <span>SHIWAKE</span></h1>
+    <p>semua barang udah di cek tapi kertas belum datang, bikin sendiri ae!</p>
+    <div class="lang-switch" role="group" aria-label="Bahasa / Language / Idioma">
+      <button type="button" class="lang-btn" data-lang="id" aria-pressed="true" aria-label="Bahasa Indonesia"><span class="flag" aria-hidden="true">🇮🇩</span><span class="code">ID</span></button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English"><span class="flag" aria-hidden="true">🇺🇸</span><span class="code">EN</span></button>
+      <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false" aria-label="Português (Brasil)"><span class="flag" aria-hidden="true">🇧🇷</span><span class="code">PT</span></button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Pilih mode">
+    <button class="tab" id="tabCalc" role="tab" aria-selected="true" aria-controls="panelCalc" type="button" data-i18n="tabCalc">🧮 Kalkulator</button>
+    <button class="tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="panelQuiz" type="button" data-i18n="tabQuiz">🎯 Latihan</button>
+  </div>
+
+  <!-- ============ KALKULATOR ============ -->
+  <div class="panel" id="panelCalc" role="tabpanel" aria-labelledby="tabCalc">
+    <section class="card" aria-label="Input hitungan">
+      <div class="field">
+        <div class="label"><span data-i18n="totalItems">Total barang</span><span>pcs</span></div>
+        <div class="input-row">
+          <button class="stepper" type="button" data-step-target="total" data-step="-100" aria-label="Kurangi total 100" data-i18n-aria="ariaDecTotal">−</button>
+          <input class="main-input" id="totalInput" type="number" inputmode="numeric" min="0" step="1" value="7000" aria-label="Total barang" data-i18n-aria="ariaTotal">
+          <button class="stepper" type="button" data-step-target="total" data-step="100" aria-label="Tambah total 100" data-i18n-aria="ariaIncTotal">+</button>
+        </div>
+        <div class="quick-add" aria-label="Tambah cepat total">
+          <button type="button" data-add-total="100">+100</button>
+          <button type="button" data-add-total="500">+500</button>
+          <button type="button" data-add-total="1000">+1.000</button>
+          <button type="button" id="clearTotal" data-i18n="clearBtn">Hapus</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <div class="label"><span data-i18n="perBoxLbl">Isi per box</span><span data-i18n="pcsPerBox">pcs / box</span></div>
+        <div class="input-row">
+          <button class="stepper" type="button" data-step-target="perBox" data-step="-1" aria-label="Kurangi isi per box" data-i18n-aria="ariaDecPerBox">−</button>
+          <input class="main-input small" id="perBoxInput" type="number" inputmode="numeric" min="1" step="1" value="20" aria-label="Isi per box" data-i18n-aria="ariaPerBox">
+          <button class="stepper" type="button" data-step-target="perBox" data-step="1" aria-label="Tambah isi per box" data-i18n-aria="ariaIncPerBox">+</button>
+        </div>
+        <div class="chips" id="chips" aria-label="Pilihan cepat isi per box">
+          <button type="button" class="chip" data-cap="12">12</button>
+          <button type="button" class="chip" data-cap="16">16</button>
+          <button type="button" class="chip active" data-cap="20">20</button>
+          <button type="button" class="chip" data-cap="22">22</button>
+          <button type="button" class="chip" data-cap="24">24</button>
+          <button type="button" class="chip" data-cap="36">36</button>
+          <button type="button" class="chip" data-cap="40">40</button>
+          <button type="button" class="chip chip-custom" id="customChip">✎ Isi sendiri</button>
+        </div>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5" data-i18n-html="calcHint">Pilih angka di atas, atau tap <strong style="color:var(--text)">Isi sendiri</strong> lalu ketik angka berapa pun di kolom isi per box.</p>
+      </div>
+    </section>
+
+    <section class="result" aria-live="polite" aria-label="Hasil hitungan">
+      <div id="resultContent">
+        <div class="result-top">
+          <div>
+            <div class="result-label" data-i18n="needBox">Butuh box</div>
+            <div class="result-big"><span id="totalBoxes">350</span> <small data-i18n="boxUnit">box</small></div>
+          </div>
+          <div class="badge pas" id="statusBadge">PAS — TIDAK ADA SISA</div>
+        </div>
+        <p class="formula" id="calcFormula">7.000 ÷ 20 = <strong>350 box pas</strong></p>
+        <dl class="details">
+          <div class="detail">
+            <dt data-i18n="fullBoxesLbl">Box penuh</dt>
+            <dd><span id="fullBoxes">350</span> <small>box</small></dd>
+          </div>
+          <div class="detail">
+            <dt data-i18n="lastBoxLbl">Box terakhir</dt>
+            <dd><span id="lastBox">20</span> <small>pcs</small></dd>
+            <p id="lastBoxNote">Penuh</p>
+          </div>
+        </dl>
+        <div class="lastbox" id="lastBoxVisual">
+          <div class="lastbox-head"><span data-i18n="lastBoxFill">Isi box terakhir</span><span id="lastBoxFraction">20 / 20 pcs</span></div>
+          <div class="bar"><div class="bar-fill" id="barFill" style="width:100%"></div></div>
+          <div class="dots" id="calcDots"></div>
+          <p class="lastbox-note" id="visualNote"></p>
+        </div>
+      </div>
+      <div id="emptyState" class="empty" hidden data-i18n="emptyCalc">Isi total barang dan isi per box dulu ya — hasilnya langsung muncul di sini.</div>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="button" id="copyBtn" data-i18n="copyBtn">📋 Salin hasil</button>
+      <button class="btn btn-ghost" type="button" id="resetBtn">Reset ke 7.000 / 20</button>
+    </div>
+    <div class="copied" id="copyFeedback" role="status"></div>
+    <p class="hint" data-i18n="hintBottom">Box terakhir yang belum penuh tetap dihitung 1 box. Jadi total box selalu dibulatkan ke atas.</p>
+  </div>
+
+  <!-- ============ LATIHAN / KUIS ============ -->
+  <div class="panel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+    <div class="q-label" data-i18n="modeTime">Mode waktu</div>
+    <div class="pills" role="group" aria-label="Pilih mode waktu">
+      <button class="pill" data-mode="3" aria-pressed="true" type="button">⏱ 3 Menit</button>
+      <button class="pill" data-mode="5" aria-pressed="false" type="button">⏱ 5 Menit</button>
+      <button class="pill" data-mode="3+2" aria-pressed="false" type="button">⏱ 3+2 <small>+2 dtk / soal</small></button>
+      <button class="pill" data-mode="latihan" aria-pressed="false" type="button">∞ Tanpa Waktu <small>latihan</small></button>
+    </div>
+
+    <div class="q-label" style="margin-top:18px" data-i18n="levelQ">Level soal</div>
+    <div class="pills" role="group" aria-label="Pilih level">
+      <button class="pill" data-level="campur" aria-pressed="true" type="button">Campur</button>
+      <button class="pill" data-level="medium" aria-pressed="false" type="button">Medium <small>20–700</small></button>
+      <button class="pill" data-level="hard" aria-pressed="false" type="button">Hard <small>700–1000</small></button>
+    </div>
+
+    <div class="q-label" style="margin-top:18px" data-i18n="capForQuiz">Isi per box untuk soal</div>
+    <div class="pills" role="group" aria-label="Pilih isi per box kuis" id="quizCapPills">
+      <button class="pill" data-quiz-cap="12" aria-pressed="false" type="button">12</button>
+      <button class="pill" data-quiz-cap="16" aria-pressed="false" type="button">16</button>
+      <button class="pill" data-quiz-cap="20" aria-pressed="true" type="button">20</button>
+      <button class="pill" data-quiz-cap="22" aria-pressed="false" type="button">22</button>
+      <button class="pill" data-quiz-cap="24" aria-pressed="false" type="button">24</button>
+      <button class="pill" data-quiz-cap="36" aria-pressed="false" type="button">36</button>
+      <button class="pill" data-quiz-cap="40" aria-pressed="false" type="button">40</button>
+      <button class="pill" data-quiz-cap="campur" aria-pressed="false" type="button">Acak <small>campur</small></button>
+    </div>
+    <div class="quiz-cap-row">
+      <label for="quizCustomCap" data-i18n="customCapLabel">Atau isi sendiri:</label>
+      <input class="quiz-cap-input" id="quizCustomCap" type="number" inputmode="numeric" min="2" step="1" placeholder="cth: 18" aria-label="Isi per box kuis custom" data-i18n-ph="capPlaceholder" data-i18n-aria="ariaQuizCustomCap">
+      <button class="pill" id="btnQuizCustomCap" type="button" data-i18n="useBtn">Pakai</button>
+    </div>
+    <p class="quiz-cap-info" id="quizCapInfo">Semua soal ronde ini pakai isi <strong>20 / box</strong> (default). Ganti angka di atas buat mulai ronde baru dengan isi per box itu.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="statScore">0</b><span data-i18n="statScore">Skor Poin</span></div>
+      <div class="stat"><b id="statCorrect">0</b><span data-i18n="statCorrect">Benar</span></div>
+      <div class="stat"><b id="statStreak">0 🔥</b><span data-i18n="statStreak">Streak</span></div>
+      <div class="stat"><b id="statAcc">—</b><span data-i18n="statAcc">Akurasi</span></div>
+    </div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="progress-meta"><span id="progressText">Siap mulai</span><span id="progressMode">Mode 3 Menit • Level Campur</span></div>
+
+    <section class="qcard" id="quizCard">
+      <div class="card-head" id="quizCardHead">
+        <span class="qno" id="qLabel">Siap?</span>
+        <span class="timer" id="timer">⏱ 3:00</span>
+      </div>
+      <div class="q-ready" id="readyPanel">
+        <div class="ready-clock" id="readyClock">3:00<span>Mode 3 Menit</span></div>
+        <h2 data-i18n="readyHeading">Siap main?</h2>
+        <button class="q-btn q-btn-primary ready-btn" id="btnStart" type="button" data-i18n="startBtn">▶ Mulai</button>
+      </div>
+      <div id="quizBody" style="display:none">
+        <div class="question">
+          <div class="numbers">
+            <div class="numbox"><b id="quizTotalNum">847</b><span data-i18n="totalItemsLabel">Total Barang</span></div>
+            <div class="vs">÷</div>
+            <div class="numbox accent"><b id="quizCapNum">20</b><span data-i18n="perBoxLabel">Isi / Box</span></div>
+          </div>
+          <p class="q-formula" id="quizFormula">847 barang ÷ 20 per box = ?</p>
+        </div>
+        <div class="boxviz">
+          <div class="boxviz-label" data-i18n="boxviz">Bayangin 1 box-nya — ada berapa slot?</div>
+          <div class="q-dots" id="quizDots"></div>
+        </div>
+        <form class="q-form" id="answerForm" autocomplete="off">
+          <div class="q-field">
+            <label for="inputBoxes" id="labelBoxes">JUMLAH BOX <small>Box yang penuh saja</small></label>
+            <input id="inputBoxes" type="number" inputmode="numeric" min="0" placeholder="?" />
+          </div>
+          <div class="q-field">
+            <label for="inputLast" id="labelLast">HANPA <small>Sisa di luar box penuh — 0 kalau pas</small></label>
+            <input id="inputLast" type="number" inputmode="numeric" min="0" placeholder="?" />
+          </div>
+        </form>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="q-actions">
+          <button class="q-btn q-btn-ghost" id="btnSkip" type="button" data-i18n="skipBtn">Lewati</button>
+          <button class="q-btn q-btn-dark" id="btnNext" type="button" hidden>Soal Berikutnya →</button>
+          <button class="q-btn q-btn-primary" id="btnFinish" type="button" hidden data-i18n="finishBtn">Selesai</button>
+        </div>
+      </div>
+      <div class="q-result" id="resultPanel">
+        <div class="result-label" data-i18n="finalScore">Skor Akhir</div>
+        <div class="big" id="resultScore">0</div>
+        <h2 id="resultTitle">Waktu habis!</h2>
+        <p id="resultDesc"></p>
+        <div class="result-grid">
+          <div class="stat"><b id="resCorrect">0</b><span data-i18n="resCorrect">Benar</span></div>
+          <div class="stat"><b id="resAcc">—</b><span data-i18n="resAcc">Akurasi</span></div>
+          <div class="stat"><b id="resStreak">0</b><span data-i18n="resBestStreak">Streak Terbaik</span></div>
+        </div>
+        <form class="save-form" id="saveForm">
+          <label for="inputName" data-i18n="saveLabel">SIMPAN SKOR KE LEADERBOARD ONLINE</label>
+          <div class="save-row">
+            <input id="inputName" type="text" maxlength="20" placeholder="Nama kamu (maks 20 huruf)" autocomplete="off" data-i18n-ph="namePlaceholder">
+            <button class="q-btn q-btn-primary" id="btnSaveScore" type="submit">Simpan Online</button>
+          </div>
+          <p class="save-note" id="saveNote" role="status"></p>
+        </form>
+        <div class="q-actions">
+          <button class="q-btn q-btn-dark" id="btnRestart" type="button" data-i18n="playAgain">Main Lagi ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="board" id="boardSection">
+      <div class="board-head">
+        <h3 data-i18n="boardTitle">🏆 Leaderboard Online</h3>
+        <span class="board-online loading" id="boardOnlineBadge">Memuat…</span>
+      </div>
+      <p class="board-status" id="boardStatus" role="status">Memuat leaderboard online…</p>
+      <p class="board-mode-note" id="boardModeNote" hidden data-i18n="boardFullNote">Papan penuh — menampilkan skor terbaik per pemain</p>
+      <p class="board-empty" id="boardEmpty" data-i18n="boardEmptyInitial">Belum ada skor tersimpan. Selesaikan satu ronde, lalu simpan skormu pakai nama — nanti muncul di sini untuk semua device.</p>
+      <ol class="board-list" id="boardList"></ol>
+      <button class="btn btn-ghost board-refresh" id="btnRefreshBoard" type="button" data-i18n="refreshBoard">↻ Muat Ulang Leaderboard</button>
+    </section>
+
+    <section class="tips">
+      <h3 data-i18n="tipsTitle">Cara hitung cepat tanpa kalkulator</h3>
+      <ul>
+        <li data-i18n-html="tip1"><b>Pecah angkanya.</b> 847 ÷ 16 → hitung 16 × 50 = 800 dulu, sisanya tinggal 47.</li>
+        <li data-i18n-html="tip2"><b>Lanjut dari sisa.</b> 47 ÷ 16 = 2 box (32), sisa 15. Jadi 50 + 2 = 52 box penuh.</li>
+        <li data-i18n-html="tip3"><b>Sisa = hanpa.</b> Sisa 15 itu bukan box — itu <b>hanpa</b>-nya. Jadi jawabannya: <b>52 box + 15 hanpa</b>.</li>
+        <li data-i18n-html="tip4"><b>Kalau pas habis</b> (sisa 0), hanpanya <b>0</b> — contoh 100 ÷ 20 = 5 box + 0 hanpa.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="lowScoreModal" role="dialog" aria-modal="true" aria-labelledby="lowScoreText">
+  <div class="modal-card">
+    <div class="modal-emoji" aria-hidden="true">📦</div>
+    <p id="lowScoreText">Shikiri mu kelupaan king, coba lagi!</p>
+    <button class="q-btn q-btn-primary" id="btnLowScore" type="button" data-i18n="tryAgainBtn">Coba Lagi</button>
+  </div>
+</div>
+
+<script>
+  // ===== BAHASA / LANGUAGE / IDIOMA =====
+  var I18N = {
+    id: {
+      tabCalc:"🧮 Kalkulator", tabQuiz:"🎯 Latihan",
+      totalItems:"Total barang", perBoxLbl:"Isi per box", pcsPerBox:"pcs / box",
+      clearBtn:"Hapus", customChip:"✎ Isi sendiri", customChipVal:"✎ Isi sendiri: {n}",
+      calcHint:"Pilih angka di atas, atau tap <strong style=\"color:var(--text)\">Isi sendiri</strong> lalu ketik angka berapa pun di kolom isi per box.",
+      needBox:"Butuh box", boxUnit:"box",
+      badgeExact:"PAS — TIDAK ADA SISA", badgeRem:"ADA SISA 1 BOX",
+      formulaExact:"{total} ÷ {cap} = <strong>{boxes} box pas</strong>",
+      formulaRem:"{total} ÷ {cap} = <strong>{full} box penuh + 1 box isi {rem}</strong>",
+      fullBoxesLbl:"Box penuh", lastBoxLbl:"Box terakhir", lastFull:"Penuh", lastNotFull:"Belum penuh",
+      visualExact:"Semua box terisi penuh, tidak ada box sisa.",
+      visualRem:"Box terakhir baru isi <strong>{rem} pcs</strong> — kurang <strong>{need} pcs</strong> lagi biar penuh.",
+      lastBoxFill:"Isi box terakhir",
+      emptyCalc:"Isi total barang dan isi per box dulu ya — hasilnya langsung muncul di sini.",
+      copyBtn:"📋 Salin hasil", resetBtn:"Reset ke {n} / 20",
+      hintBottom:"Box terakhir yang belum penuh tetap dihitung 1 box. Jadi total box selalu dibulatkan ke atas.",
+      copyFillFirst:"Isi angkanya dulu ya.", copiedMsg:"✓ Hasil tersalin", copyFailMsg:"Gagal menyalin — catat manual ya.",
+      copyTextExact:"Total: {total} pcs\nIsi per box: {cap} pcs\nButuh: {boxes} box (pas, tidak ada sisa)",
+      copyTextRem:"Total: {total} pcs\nIsi per box: {cap} pcs\nButuh: {boxes} box\n- {full} box penuh\n- 1 box terakhir isi {rem} pcs (kurang {need} pcs biar penuh)",
+      ariaDecTotal:"Kurangi total 100", ariaIncTotal:"Tambah total 100", ariaDecPerBox:"Kurangi isi per box", ariaIncPerBox:"Tambah isi per box", ariaTotal:"Total barang", ariaPerBox:"Isi per box", ariaQuizCustomCap:"Isi per box kuis custom",
+      modeTime:"Mode waktu", levelQ:"Level soal", capForQuiz:"Isi per box untuk soal",
+      mode3Pill:"⏱ 3 Menit", mode5Pill:"⏱ 5 Menit", mode32Pill:"⏱ 3+2 <small>+2 dtk / soal</small>", modeFreePill:"∞ Tanpa Waktu <small>latihan</small>",
+      lvlMixedPill:"Campur", lvlMediumPill:"Medium <small>20–700</small>", lvlHardPill:"Hard <small>700–1000</small>",
+      randomCapPill:"Acak <small>campur</small>",
+      customCapLabel:"Atau isi sendiri:", capPlaceholder:"cth: 18", useBtn:"Pakai",
+      capInfoNum:"Semua soal ronde ini pakai isi <strong>{cap} / box</strong>{def}. Ganti angka di atas buat mulai ronde baru dengan isi per box itu.",
+      capInfoRandom:"Semua soal ronde ini pakai isi <strong>acak</strong> (campur 12, 16, 20, 22, 24, 36, 40). Ganti angka di atas buat mulai ronde baru.",
+      defaultWord:" (default)",
+      statScore:"Skor Poin", statCorrect:"Benar", statStreak:"Streak", statAcc:"Akurasi",
+      readyShort:"Siap?", readyHeading:"Siap main?", startBtn:"▶ Mulai",
+      readyMode:"Mode {mode}", questionN:"Soal {n}",
+      totalItemsLabel:"Total Barang", perBoxLabel:"Isi / Box",
+      quizFormula:"{total} barang ÷ {cap} per box = ?",
+      boxviz:"Bayangin 1 box-nya — ada berapa slot?",
+      labelBoxes:"JUMLAH BOX", labelBoxesSmall:"Box yang penuh saja",
+      labelHanpa:"HANPA", labelHanpaSmall:"Sisa di luar box penuh — 0 kalau pas",
+      skipBtn:"Lewati", nextBtn:"Soal Berikutnya →", finishBtn:"Selesai",
+      stepsTitle:"Cara hitungnya",
+      praises:["Betul! 🎉","Pas banget!","Nah, gitu dong!","Keren, tanpa kalkulator!","Tepat!"],
+      okLine:"{total} ÷ {cap} = <b>{full} box</b> dan <b>{hanpa} hanpa</b>.",
+      pointsLine:"+{pts} poin", hardBonus:" — soal hard (700–1000), bonus +1,3%",
+      autoNext:"⏭ Otomatis lanjut ke soal berikutnya…",
+      notQuite:"Belum tepat ✕",
+      boxesPart:"jumlah box seharusnya <b>{full}</b> (kamu jawab {yours})",
+      hanpaPart:"hanpa seharusnya <b>{hanpa}</b> (kamu jawab {yours})",
+      answerPart:"Jawaban: <b>{full} box</b> dan <b>{hanpa} hanpa</b>",
+      fillBothTitle:"Isi dua-duanya dulu ya", fillBothBody:"Jumlah box dan hanpa harus diisi dua-duanya.",
+      skippedTitle:"Dilewati — ini jawabannya",
+      stepLine:"{cap} × {n} = {prod}  →  sisa {left}",
+      stepExact:"Sisa 0 → pas penuh, hanpa 0",
+      stepRem:"Sisa {rem} → itu hanpanya, bukan box penuh",
+      resultLineExact:"= {full} box + 0 hanpa (pas penuh)",
+      resultLineRem:"= {full} box + {hanpa} hanpa",
+      finalScore:"Skor Akhir",
+      resultTitles:["Gila, cepat banget! 🏆","Hebat!","Lumayan!","Terus latihan ya","Baru mulai, nggak apa-apa"],
+      descTimed:"Waktu habis! Kamu jawab {c} soal dengan benar dari {a} soal yang terjawab — mode {mode}, level {level}. Simpan skormu pakai nama biar masuk leaderboard online di bawah — kelihatan di semua device.",
+      descPractice:"Latihan selesai! Kamu jawab {c} soal dengan benar dari {a} soal yang terjawab — mode Tanpa Waktu, level {level}. Mode latihan ini cuma buat praktik, jadi skornya nggak masuk leaderboard.",
+      resCorrect:"Benar", resAcc:"Akurasi", resBestStreak:"Streak Terbaik",
+      saveLabel:"SIMPAN SKOR KE LEADERBOARD ONLINE", namePlaceholder:"Nama kamu (maks 20 huruf)",
+      saveBtn:"Simpan Online", saving:"Menyimpan…", savedBtn:"✓ Tersimpan Online", retryBtn:"Coba Simpan Lagi",
+      saveSending:"Mengirim skor ke leaderboard online…", saveOk:"Skor tersimpan online — lihat leaderboard di bawah.",
+      saveFail:"Gagal menyimpan online — leaderboard online tidak terjangkau. Cek koneksi lalu coba lagi.",
+      playAgain:"Main Lagi ↻",
+      boardTitle:"🏆 Leaderboard Online", boardFullNote:"Papan penuh — menampilkan skor terbaik per pemain",
+      boardEmptyInitial:"Belum ada skor tersimpan. Selesaikan satu ronde, lalu simpan skormu pakai nama — nanti muncul di sini untuk semua device.",
+      boardEmptyLoaded:"Belum ada skor online. Selesaikan satu ronde, lalu simpan skormu pakai nama — nanti muncul di sini untuk semua device.",
+      refreshBoard:"↻ Muat Ulang Leaderboard",
+      badgeLoading:"Memuat…", badgeOnline:"● Online", badgeOffline:"Offline",
+      statusLoading:"Memuat leaderboard online…",
+      statusTopN:"Top {n} pemain dari {total} skor online — sama di semua device.",
+      statusTopAll:"Top {n} skor online — sama di semua device.",
+      statusEmptyBoard:"Leaderboard online terhubung. Belum ada skor — jadilah yang pertama!",
+      statusError:"Leaderboard online tidak terjangkau — cek koneksi internetmu. Kuis & kalkulator tetap bisa dipakai offline.",
+      metaCorrect:"{c} benar dari {t} soal", levelMeta:"Level {l}", pointsUnit:"poin", noName:"Tanpa nama",
+      badge3:"3 mnt", badge5:"5 mnt",
+      mode3Name:"3 Menit", mode5Name:"5 Menit", modeFreeName:"Tanpa Waktu",
+      levelCampur:"Campur", levelMediumName:"Medium", levelHardName:"Hard",
+      tipsTitle:"Cara hitung cepat tanpa kalkulator",
+      tip1:"<b>Pecah angkanya.</b> 847 ÷ 16 → hitung 16 × 50 = 800 dulu, sisanya tinggal 47.",
+      tip2:"<b>Lanjut dari sisa.</b> 47 ÷ 16 = 2 box (32), sisa 15. Jadi 50 + 2 = 52 box penuh.",
+      tip3:"<b>Sisa = hanpa.</b> Sisa 15 itu bukan box — itu <b>hanpa</b>-nya. Jadi jawabannya: <b>52 box + 15 hanpa</b>.",
+      tip4:"<b>Kalau pas habis</b> (sisa 0), hanpanya <b>0</b> — contoh 100 ÷ 20 = 5 box + 0 hanpa.",
+      tryAgainBtn:"Coba Lagi",
+      progressReady:"Siap mulai", progressQuestion:"Soal ke-{n}", progressDone:"Ronde selesai",
+      progressMode:"Mode {mode} • Level {level}", timerFree:"∞ Tanpa Waktu"
+    },
+    en: {
+      tabCalc:"🧮 Calculator", tabQuiz:"🎯 Practice",
+      totalItems:"Total items", perBoxLbl:"Items per box", pcsPerBox:"pcs / box",
+      clearBtn:"Clear", customChip:"✎ Custom amount", customChipVal:"✎ Custom: {n}",
+      calcHint:"Pick a number above, or tap <strong style=\"color:var(--text)\">Custom amount</strong> and type any number in the items-per-box field.",
+      needBox:"Boxes needed", boxUnit:"boxes",
+      badgeExact:"EXACT — NO LEFTOVER", badgeRem:"1 BOX LEFT OVER",
+      formulaExact:"{total} ÷ {cap} = <strong>{boxes} boxes exactly</strong>",
+      formulaRem:"{total} ÷ {cap} = <strong>{full} full boxes + 1 box with {rem}</strong>",
+      fullBoxesLbl:"Full boxes", lastBoxLbl:"Last box", lastFull:"Full", lastNotFull:"Not full yet",
+      visualExact:"All boxes are completely full — no leftover box.",
+      visualRem:"The last box only has <strong>{rem} pcs</strong> — it needs <strong>{need} more pcs</strong> to be full.",
+      lastBoxFill:"Last box contents",
+      emptyCalc:"Enter the total items and items per box first — the result appears here right away.",
+      copyBtn:"📋 Copy result", resetBtn:"Reset to {n} / 20",
+      hintBottom:"A last box that is not full still counts as 1 box, so the total number of boxes is always rounded up.",
+      copyFillFirst:"Fill in the numbers first.", copiedMsg:"✓ Result copied", copyFailMsg:"Copy failed — please write it down manually.",
+      copyTextExact:"Total: {total} pcs\nItems per box: {cap} pcs\nNeeded: {boxes} boxes (exact, no leftover)",
+      copyTextRem:"Total: {total} pcs\nItems per box: {cap} pcs\nNeeded: {boxes} boxes\n- {full} full boxes\n- 1 last box with {rem} pcs ({need} more pcs to fill it)",
+      ariaDecTotal:"Decrease total by 100", ariaIncTotal:"Increase total by 100", ariaDecPerBox:"Decrease items per box", ariaIncPerBox:"Increase items per box", ariaTotal:"Total items", ariaPerBox:"Items per box", ariaQuizCustomCap:"Custom items per box for the quiz",
+      modeTime:"Time mode", levelQ:"Question level", capForQuiz:"Items per box for questions",
+      mode3Pill:"⏱ 3 Minutes", mode5Pill:"⏱ 5 Minutes", mode32Pill:"⏱ 3+2 <small>+2 sec / question</small>", modeFreePill:"∞ No Timer <small>practice</small>",
+      lvlMixedPill:"Mixed", lvlMediumPill:"Medium <small>20–700</small>", lvlHardPill:"Hard <small>700–1000</small>",
+      randomCapPill:"Random <small>mixed</small>",
+      customCapLabel:"Or enter your own:", capPlaceholder:"e.g. 18", useBtn:"Use",
+      capInfoNum:"All questions in this round use <strong>{cap} / box</strong>{def}. Change the number above to start a new round with that many items per box.",
+      capInfoRandom:"All questions in this round use a <strong>random</strong> number per box (mixed 12, 16, 20, 22, 24, 36, 40). Change the selection above to start a new round.",
+      defaultWord:" (default)",
+      statScore:"Score", statCorrect:"Correct", statStreak:"Streak", statAcc:"Accuracy",
+      readyShort:"Ready?", readyHeading:"Ready to play?", startBtn:"▶ Start",
+      readyMode:"Mode {mode}", questionN:"Question {n}",
+      totalItemsLabel:"Total Items", perBoxLabel:"Items / Box",
+      quizFormula:"{total} items ÷ {cap} per box = ?",
+      boxviz:"Picture one box — how many slots does it have?",
+      labelBoxes:"NUMBER OF BOXES", labelBoxesSmall:"Full boxes only",
+      labelHanpa:"HANPA", labelHanpaSmall:"Leftover outside the full boxes — 0 if exact",
+      skipBtn:"Skip", nextBtn:"Next Question →", finishBtn:"Finish",
+      stepsTitle:"How to calculate it",
+      praises:["Correct! 🎉","Exactly right!","That's the way!","Great — no calculator!","Spot on!"],
+      okLine:"{total} ÷ {cap} = <b>{full} boxes</b> and <b>{hanpa} hanpa</b>.",
+      pointsLine:"+{pts} points", hardBonus:" — hard question (700–1000), +1.3% bonus",
+      autoNext:"⏭ Moving on to the next question automatically…",
+      notQuite:"Not quite ✕",
+      boxesPart:"the number of boxes should be <b>{full}</b> (you answered {yours})",
+      hanpaPart:"the hanpa should be <b>{hanpa}</b> (you answered {yours})",
+      answerPart:"Answer: <b>{full} boxes</b> and <b>{hanpa} hanpa</b>",
+      fillBothTitle:"Fill in both first", fillBothBody:"Both the number of boxes and the hanpa must be filled in.",
+      skippedTitle:"Skipped — here's the answer",
+      stepLine:"{cap} × {n} = {prod}  →  {left} left",
+      stepExact:"0 left → exactly full, hanpa 0",
+      stepRem:"{rem} left → that's the hanpa, not a full box",
+      resultLineExact:"= {full} boxes + 0 hanpa (exactly full)",
+      resultLineRem:"= {full} boxes + {hanpa} hanpa",
+      finalScore:"Final Score",
+      resultTitles:["Insane, so fast! 🏆","Great job!","Not bad!","Keep practicing","Just starting out — that's okay"],
+      descTimed:"Time's up! You answered {c} questions correctly out of {a} answered — mode {mode}, level {level}. Save your score with your name to join the online leaderboard below — visible on every device.",
+      descPractice:"Practice finished! You answered {c} questions correctly out of {a} answered — No Timer mode, level {level}. This mode is just for practice, so the score does not go to the leaderboard.",
+      resCorrect:"Correct", resAcc:"Accuracy", resBestStreak:"Best Streak",
+      saveLabel:"SAVE SCORE TO THE ONLINE LEADERBOARD", namePlaceholder:"Your name (max 20 characters)",
+      saveBtn:"Save Online", saving:"Saving…", savedBtn:"✓ Saved Online", retryBtn:"Try Saving Again",
+      saveSending:"Sending score to the online leaderboard…", saveOk:"Score saved online — see the leaderboard below.",
+      saveFail:"Failed to save online — the online leaderboard is unreachable. Check your connection and try again.",
+      playAgain:"Play Again ↻",
+      boardTitle:"🏆 Online Leaderboard", boardFullNote:"Board full — showing the best score per player",
+      boardEmptyInitial:"No saved scores yet. Finish a round, then save your score with a name — it will show up here for every device.",
+      boardEmptyLoaded:"No online scores yet. Finish a round, then save your score with a name — it will show up here on every device.",
+      refreshBoard:"↻ Reload Leaderboard",
+      badgeLoading:"Loading…", badgeOnline:"● Online", badgeOffline:"Offline",
+      statusLoading:"Loading online leaderboard…",
+      statusTopN:"Top {n} players from {total} online scores — the same on every device.",
+      statusTopAll:"Top {n} online scores — the same on every device.",
+      statusEmptyBoard:"Online leaderboard connected. No scores yet — be the first!",
+      statusError:"Online leaderboard unreachable — check your internet connection. The quiz & calculator still work offline.",
+      metaCorrect:"{c} correct out of {t} questions", levelMeta:"Level {l}", pointsUnit:"points", noName:"No name",
+      badge3:"3 min", badge5:"5 min",
+      mode3Name:"3 Minutes", mode5Name:"5 Minutes", modeFreeName:"No Timer",
+      levelCampur:"Mixed", levelMediumName:"Medium", levelHardName:"Hard",
+      tipsTitle:"How to calculate fast without a calculator",
+      tip1:"<b>Break the number down.</b> 847 ÷ 16 → work out 16 × 50 = 800 first, leaving just 47.",
+      tip2:"<b>Continue from the leftover.</b> 47 ÷ 16 = 2 boxes (32), leaving 15. So 50 + 2 = 52 full boxes.",
+      tip3:"<b>The leftover is the hanpa.</b> That 15 is not a box — it is the <b>hanpa</b>. So the answer is: <b>52 boxes + 15 hanpa</b>.",
+      tip4:"<b>If it divides exactly</b> (leftover 0), the hanpa is <b>0</b> — e.g. 100 ÷ 20 = 5 boxes + 0 hanpa.",
+      tryAgainBtn:"Try Again",
+      progressReady:"Ready to start", progressQuestion:"Question {n}", progressDone:"Round finished",
+      progressMode:"Mode {mode} • Level {level}", timerFree:"∞ No Timer"
+    },
+    pt: {
+      tabCalc:"🧮 Calculadora", tabQuiz:"🎯 Treino",
+      totalItems:"Total de itens", perBoxLbl:"Itens por caixa", pcsPerBox:"pcs / caixa",
+      clearBtn:"Limpar", customChip:"✎ Valor próprio", customChipVal:"✎ Personalizado: {n}",
+      calcHint:"Escolha um número acima ou toque em <strong style=\"color:var(--text)\">Valor próprio</strong> e digite qualquer número no campo de itens por caixa.",
+      needBox:"Caixas necessárias", boxUnit:"caixas",
+      badgeExact:"EXATO — SEM SOBRA", badgeRem:"SOBRA 1 CAIXA",
+      formulaExact:"{total} ÷ {cap} = <strong>{boxes} caixas exatas</strong>",
+      formulaRem:"{total} ÷ {cap} = <strong>{full} caixas cheias + 1 caixa com {rem}</strong>",
+      fullBoxesLbl:"Caixas cheias", lastBoxLbl:"Última caixa", lastFull:"Cheia", lastNotFull:"Ainda não cheia",
+      visualExact:"Todas as caixas estão cheias, sem caixa sobrando.",
+      visualRem:"A última caixa tem só <strong>{rem} pcs</strong> — faltam <strong>{need} pcs</strong> para encher.",
+      lastBoxFill:"Conteúdo da última caixa",
+      emptyCalc:"Preencha o total de itens e os itens por caixa — o resultado aparece aqui na hora.",
+      copyBtn:"📋 Copiar resultado", resetBtn:"Redefinir para {n} / 20",
+      hintBottom:"Uma última caixa que não está cheia ainda conta como 1 caixa, então o total de caixas é sempre arredondado para cima.",
+      copyFillFirst:"Preencha os números primeiro.", copiedMsg:"✓ Resultado copiado", copyFailMsg:"Falha ao copiar — anote manualmente.",
+      copyTextExact:"Total: {total} pcs\nItens por caixa: {cap} pcs\nNecessário: {boxes} caixas (exato, sem sobra)",
+      copyTextRem:"Total: {total} pcs\nItens por caixa: {cap} pcs\nNecessário: {boxes} caixas\n- {full} caixas cheias\n- 1 última caixa com {rem} pcs (faltam {need} pcs para encher)",
+      ariaDecTotal:"Diminuir total em 100", ariaIncTotal:"Aumentar total em 100", ariaDecPerBox:"Diminuir itens por caixa", ariaIncPerBox:"Aumentar itens por caixa", ariaTotal:"Total de itens", ariaPerBox:"Itens por caixa", ariaQuizCustomCap:"Itens por caixa personalizados do treino",
+      modeTime:"Modo de tempo", levelQ:"Nível das questões", capForQuiz:"Itens por caixa das questões",
+      mode3Pill:"⏱ 3 Minutos", mode5Pill:"⏱ 5 Minutos", mode32Pill:"⏱ 3+2 <small>+2 s / questão</small>", modeFreePill:"∞ Sem Tempo <small>treino</small>",
+      lvlMixedPill:"Misto", lvlMediumPill:"Médio <small>20–700</small>", lvlHardPill:"Difícil <small>700–1000</small>",
+      randomCapPill:"Aleatório <small>misto</small>",
+      customCapLabel:"Ou digite o seu:", capPlaceholder:"ex.: 18", useBtn:"Usar",
+      capInfoNum:"Todas as questões desta rodada usam <strong>{cap} / caixa</strong>{def}. Troque o número acima para começar uma nova rodada com essa quantidade por caixa.",
+      capInfoRandom:"Todas as questões desta rodada usam uma quantidade <strong>aleatória</strong> por caixa (misto 12, 16, 20, 22, 24, 36, 40). Troque a seleção acima para começar uma nova rodada.",
+      defaultWord:" (padrão)",
+      statScore:"Pontos", statCorrect:"Acertos", statStreak:"Sequência", statAcc:"Precisão",
+      readyShort:"Pronto?", readyHeading:"Pronto para jogar?", startBtn:"▶ Começar",
+      readyMode:"Modo {mode}", questionN:"Questão {n}",
+      totalItemsLabel:"Total de Itens", perBoxLabel:"Itens / Caixa",
+      quizFormula:"{total} itens ÷ {cap} por caixa = ?",
+      boxviz:"Imagine uma caixa — quantos espaços ela tem?",
+      labelBoxes:"NÚMERO DE CAIXAS", labelBoxesSmall:"Somente caixas cheias",
+      labelHanpa:"HANPA", labelHanpaSmall:"Sobra fora das caixas cheias — 0 se for exato",
+      skipBtn:"Pular", nextBtn:"Próxima Questão →", finishBtn:"Terminar",
+      stepsTitle:"Como calcular",
+      praises:["Correto! 🎉","Exatamente!","Isso aí!","Muito bem, sem calculadora!","Perfeito!"],
+      okLine:"{total} ÷ {cap} = <b>{full} caixas</b> e <b>{hanpa} hanpa</b>.",
+      pointsLine:"+{pts} pontos", hardBonus:" — questão difícil (700–1000), bônus de +1,3%",
+      autoNext:"⏭ Indo para a próxima questão automaticamente…",
+      notQuite:"Ainda não ✕",
+      boxesPart:"o número de caixas deveria ser <b>{full}</b> (você respondeu {yours})",
+      hanpaPart:"o hanpa deveria ser <b>{hanpa}</b> (você respondeu {yours})",
+      answerPart:"Resposta: <b>{full} caixas</b> e <b>{hanpa} hanpa</b>",
+      fillBothTitle:"Preencha os dois primeiro", fillBothBody:"O número de caixas e o hanpa precisam ser preenchidos.",
+      skippedTitle:"Pulado — aqui está a resposta",
+      stepLine:"{cap} × {n} = {prod}  →  restam {left}",
+      stepExact:"Resto 0 → cheia exata, hanpa 0",
+      stepRem:"Resto {rem} → esse é o hanpa, não uma caixa cheia",
+      resultLineExact:"= {full} caixas + 0 hanpa (cheia exata)",
+      resultLineRem:"= {full} caixas + {hanpa} hanpa",
+      finalScore:"Pontuação Final",
+      resultTitles:["Caramba, rápido demais! 🏆","Muito bem!","Nada mal!","Continue treinando","Acabou de começar, sem problema"],
+      descTimed:"Acabou o tempo! Você acertou {c} questões de {a} respondidas — modo {mode}, nível {level}. Salve sua pontuação com seu nome para entrar no ranking online abaixo — visível em todos os dispositivos.",
+      descPractice:"Treino terminado! Você acertou {c} questões de {a} respondidas — modo Sem Tempo, nível {level}. Este modo é só para praticar, então a pontuação não entra no ranking.",
+      resCorrect:"Acertos", resAcc:"Precisão", resBestStreak:"Melhor Sequência",
+      saveLabel:"SALVAR PONTUAÇÃO NO RANKING ONLINE", namePlaceholder:"Seu nome (máx. 20 caracteres)",
+      saveBtn:"Salvar Online", saving:"Salvando…", savedBtn:"✓ Salvo Online", retryBtn:"Tentar Salvar de Novo",
+      saveSending:"Enviando pontuação para o ranking online…", saveOk:"Pontuação salva online — veja o ranking abaixo.",
+      saveFail:"Falha ao salvar online — o ranking online está inacessível. Verifique sua conexão e tente de novo.",
+      playAgain:"Jogar de Novo ↻",
+      boardTitle:"🏆 Ranking Online", boardFullNote:"Ranking cheio — mostrando a melhor pontuação por jogador",
+      boardEmptyInitial:"Ainda não há pontuações salvas. Termine uma rodada e salve sua pontuação com um nome — ela aparece aqui em todos os dispositivos.",
+      boardEmptyLoaded:"Ainda não há pontuações online. Termine uma rodada e salve sua pontuação com um nome — ela aparece aqui em todos os dispositivos.",
+      refreshBoard:"↻ Recarregar Ranking",
+      badgeLoading:"Carregando…", badgeOnline:"● Online", badgeOffline:"Offline",
+      statusLoading:"Carregando ranking online…",
+      statusTopN:"Top {n} jogadores de {total} pontuações online — iguais em todos os dispositivos.",
+      statusTopAll:"Top {n} pontuações online — iguais em todos os dispositivos.",
+      statusEmptyBoard:"Ranking online conectado. Ainda sem pontuações — seja o primeiro!",
+      statusError:"Ranking online inacessível — verifique sua conexão com a internet. O treino e a calculadora funcionam offline.",
+      metaCorrect:"{c} acertos de {t} questões", levelMeta:"Nível {l}", pointsUnit:"pontos", noName:"Sem nome",
+      badge3:"3 min", badge5:"5 min",
+      mode3Name:"3 Minutos", mode5Name:"5 Minutos", modeFreeName:"Sem Tempo",
+      levelCampur:"Misto", levelMediumName:"Médio", levelHardName:"Difícil",
+      tipsTitle:"Como calcular rápido sem calculadora",
+      tip1:"<b>Quebre o número.</b> 847 ÷ 16 → calcule 16 × 50 = 800 primeiro, sobrando só 47.",
+      tip2:"<b>Continue a partir da sobra.</b> 47 ÷ 16 = 2 caixas (32), sobrando 15. Então 50 + 2 = 52 caixas cheias.",
+      tip3:"<b>A sobra é o hanpa.</b> Esses 15 não são uma caixa — são o <b>hanpa</b>. Então a resposta é: <b>52 caixas + 15 hanpa</b>.",
+      tip4:"<b>Se dividir exato</b> (sobra 0), o hanpa é <b>0</b> — ex.: 100 ÷ 20 = 5 caixas + 0 hanpa.",
+      tryAgainBtn:"Tentar de Novo",
+      progressReady:"Pronto para começar", progressQuestion:"Questão {n}", progressDone:"Rodada terminada",
+      progressMode:"Modo {mode} • Nível {level}", timerFree:"∞ Sem Tempo"
+    }
+  };
+  var LANG = 'id';
+  try{ var savedLang = localStorage.getItem('shiwake-lang'); if(savedLang && I18N[savedLang]) LANG = savedLang; }catch(e){}
+  var LOCALES = { id:'id-ID', en:'en-US', pt:'pt-BR' };
+  function curLocale(){ return LOCALES[LANG] || 'id-ID'; }
+  function S(key, map){
+    var s = I18N[LANG][key];
+    if(typeof s === 'undefined') s = I18N.id[key];
+    if(map && typeof s === 'string'){ for(var k in map){ s = s.split('{'+k+'}').join(map[k]); } }
+    return s;
+  }
+
+  // ===== TABS =====
+  var tabCalc = document.getElementById('tabCalc');
+  var tabQuiz = document.getElementById('tabQuiz');
+  var panelCalc = document.getElementById('panelCalc');
+  var panelQuiz = document.getElementById('panelQuiz');
+  function showTab(which){
+    var isCalc = which === 'calc';
+    tabCalc.setAttribute('aria-selected', isCalc ? 'true' : 'false');
+    tabQuiz.setAttribute('aria-selected', isCalc ? 'false' : 'true');
+    panelCalc.hidden = !isCalc;
+    panelQuiz.hidden = isCalc;
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  tabCalc.addEventListener('click', function(){ showTab('calc'); });
+  tabQuiz.addEventListener('click', function(){ showTab('quiz'); });
+
+  function fmtID(n){ return Number(n).toLocaleString(curLocale()); }
+
+  // ===== KALKULATOR =====
+  var totalInput = document.getElementById('totalInput');
+  var perBoxInput = document.getElementById('perBoxInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-cap]'));
+  var customChip = document.getElementById('customChip');
+  var PRESET_CAPS = [12,16,20,22,24,36,40];
+  var els = {
+    totalBoxes: document.getElementById('totalBoxes'),
+    fullBoxes: document.getElementById('fullBoxes'),
+    lastBox: document.getElementById('lastBox'),
+    lastBoxNote: document.getElementById('lastBoxNote'),
+    formula: document.getElementById('calcFormula'),
+    badge: document.getElementById('statusBadge'),
+    barFill: document.getElementById('barFill'),
+    fraction: document.getElementById('lastBoxFraction'),
+    dots: document.getElementById('calcDots'),
+    visualNote: document.getElementById('visualNote'),
+    resultContent: document.getElementById('resultContent'),
+    emptyState: document.getElementById('emptyState'),
+    copyFeedback: document.getElementById('copyFeedback')
+  };
+  function parseVal(input){
+    var v = parseInt(String(input.value).replace(/[^\d-]/g,''),10);
+    return isNaN(v) ? NaN : v;
+  }
+  function syncChips(perBox){
+    chips.forEach(function(c){ c.classList.toggle('active', parseInt(c.getAttribute('data-cap'),10) === perBox); });
+    if(customChip){
+      var isCustom = !isNaN(perBox) && perBox > 0 && PRESET_CAPS.indexOf(perBox) === -1;
+      customChip.classList.toggle('active', isCustom);
+      customChip.textContent = isCustom ? S('customChipVal', {n: perBox}) : S('customChip');
+    }
+  }
+  function calculate(){
+    var total = parseVal(totalInput);
+    var perBox = parseVal(perBoxInput);
+    syncChips(perBox);
+    var valid = !isNaN(total) && !isNaN(perBox) && total > 0 && perBox > 0;
+    if(!valid){ els.resultContent.hidden = true; els.emptyState.hidden = false; return; }
+    els.resultContent.hidden = false; els.emptyState.hidden = true;
+    var totalBoxes = Math.ceil(total / perBox);
+    var remainder = total % perBox;
+    var isExact = remainder === 0;
+    var fullBoxes = isExact ? totalBoxes : Math.floor(total / perBox);
+    var lastBoxCount = isExact ? perBox : remainder;
+    var need = isExact ? 0 : (perBox - remainder);
+    var pct = Math.round((lastBoxCount / perBox) * 100);
+    els.totalBoxes.textContent = fmtID(totalBoxes);
+    els.fullBoxes.textContent = fmtID(fullBoxes);
+    els.lastBox.textContent = fmtID(lastBoxCount);
+    if(isExact){
+      els.badge.textContent = S('badgeExact');
+      els.badge.classList.add('pas');
+      els.formula.innerHTML = S('formulaExact', {total: fmtID(total), cap: fmtID(perBox), boxes: fmtID(totalBoxes)});
+      els.lastBoxNote.textContent = S('lastFull');
+      els.visualNote.innerHTML = S('visualExact');
+    } else {
+      els.badge.textContent = S('badgeRem');
+      els.badge.classList.remove('pas');
+      els.formula.innerHTML = S('formulaRem', {total: fmtID(total), cap: fmtID(perBox), full: fmtID(fullBoxes), rem: fmtID(remainder)});
+      els.lastBoxNote.textContent = S('lastNotFull');
+      els.visualNote.innerHTML = S('visualRem', {rem: fmtID(remainder), need: fmtID(need)});
+    }
+    els.fraction.textContent = fmtID(lastBoxCount) + ' / ' + fmtID(perBox) + ' pcs • ' + pct + '%';
+    els.barFill.style.width = pct + '%';
+    els.dots.innerHTML = '';
+    if(perBox <= 50){
+      for(var i=0;i<perBox;i++){
+        var d = document.createElement('span');
+        d.className = 'dot' + (i < lastBoxCount ? '' : ' empty');
+        els.dots.appendChild(d);
+      }
+      els.dots.style.display = 'flex';
+    } else { els.dots.style.display = 'none'; }
+  }
+  totalInput.addEventListener('input', calculate);
+  perBoxInput.addEventListener('input', calculate);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      perBoxInput.value = chip.getAttribute('data-cap');
+      calculate();
+      perBoxInput.focus({preventScroll:true});
+    });
+  });
+  if(customChip){
+    customChip.addEventListener('click', function(){
+      perBoxInput.focus({preventScroll:true});
+      try{ perBoxInput.select(); }catch(e){}
+      perBoxInput.scrollIntoView({block:'center', behavior:'smooth'});
+    });
+  }
+  document.querySelectorAll('[data-step-target]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-step-target');
+      var step = parseInt(btn.getAttribute('data-step'),10);
+      var input = target === 'total' ? totalInput : perBoxInput;
+      var cur = parseVal(input); if(isNaN(cur)) cur = 0;
+      var next = cur + step;
+      if(target === 'perBox') next = Math.max(1, next); else next = Math.max(0, next);
+      input.value = next; calculate();
+    });
+  });
+  document.querySelectorAll('[data-add-total]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var add = parseInt(btn.getAttribute('data-add-total'),10);
+      var cur = parseVal(totalInput); if(isNaN(cur)) cur = 0;
+      totalInput.value = cur + add; calculate();
+    });
+  });
+  document.getElementById('clearTotal').addEventListener('click', function(){ totalInput.value=''; calculate(); totalInput.focus(); });
+  document.getElementById('resetBtn').addEventListener('click', function(){ totalInput.value=7000; perBoxInput.value=20; els.copyFeedback.textContent=''; calculate(); });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var total = parseVal(totalInput), perBox = parseVal(perBoxInput);
+    if(isNaN(total) || isNaN(perBox) || total<=0 || perBox<=0){ els.copyFeedback.textContent=S('copyFillFirst'); return; }
+    var totalBoxes = Math.ceil(total/perBox); var rem = total % perBox; var text;
+    if(rem===0){ text = S('copyTextExact', {total: fmtID(total), cap: fmtID(perBox), boxes: fmtID(totalBoxes)}); }
+    else { text = S('copyTextRem', {total: fmtID(total), cap: fmtID(perBox), boxes: fmtID(totalBoxes), full: fmtID(Math.floor(total/perBox)), rem: fmtID(rem), need: fmtID(perBox-rem)}); }
+    function done(){ els.copyFeedback.textContent=S('copiedMsg'); setTimeout(function(){els.copyFeedback.textContent='';},2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); }); } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ els.copyFeedback.textContent=S('copyFailMsg'); }
+      document.body.removeChild(ta);
+    }
+  });
+  calculate();
+
+  // ===== LANGUAGE SWITCHER =====
+  function applyStaticLang(){
+    document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : LANG;
+    document.querySelectorAll('[data-i18n]').forEach(function(elm){ elm.textContent = S(elm.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(elm){ elm.innerHTML = S(elm.getAttribute('data-i18n-html')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(elm){ elm.setAttribute('placeholder', S(elm.getAttribute('data-i18n-ph'))); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(elm){ elm.setAttribute('aria-label', S(elm.getAttribute('data-i18n-aria'))); });
+    document.querySelectorAll('.lang-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === LANG ? 'true' : 'false'); });
+    var rb = document.getElementById('resetBtn');
+    if(rb) rb.textContent = S('resetBtn', {n: fmtID(7000)});
+    calculate();
+  }
+  function setLang(l){
+    if(!I18N[l]) return;
+    LANG = l;
+    try{ localStorage.setItem('shiwake-lang', l); }catch(e){}
+    applyStaticLang();
+    if(window.__shiwakeLangHook) window.__shiwakeLangHook();
+  }
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+  applyStaticLang();
+
+  // ===== LATIHAN / KUIS =====
+  (function(){
+    var CAPS = [12,16,20,22,24,36,40];
+    var GAME_MS = 180000;          // 3 menit per ronde, kayak catur
+    var GAME_MS_5 = 300000;        // mode 5 Menit: 5 menit, tanpa increment
+    function isLatihan(){ return mode === 'latihan'; }
+    function gameMs(){ if(isLatihan()) return 0; return mode === '5' ? GAME_MS_5 : GAME_MS; }
+    var INCREMENT_MS = 2000;       // mode 3+2: +2 detik tiap soal terjawab
+    var BASE_POINTS = 100;         // poin per jawaban benar
+    var HARD_MIN = 700;            // soal dengan total 700–1000 = hard
+    var HARD_MULT = 1.013;         // bonus hard: +1,3% (100 → 101,3 poin)
+    var level = 'campur';
+    var mode = '3';                // '3' | '3+2'
+    var quizCap = 20;              // angka, atau 'campur' untuk acak dari CAPS
+    var board = [];                // leaderboard online dari Firestore
+    var boardLoaded = false;
+    var boardLoading = false;
+    var boardError = null;
+    var state = freshState();
+    function freshState(){
+      return { phase:'ready', qNum:0, points:0, streak:0, bestStreak:0, answered:0, correctCount:0, current:null, checked:false, endAt:0, timeLeft:gameMs(), clockInt:null, autoTimer:null, saved:false };
+    }
+    var el = {
+      total: document.getElementById('quizTotalNum'),
+      cap: document.getElementById('quizCapNum'),
+      formula: document.getElementById('quizFormula'),
+      dots: document.getElementById('quizDots'),
+      boxes: document.getElementById('inputBoxes'),
+      last: document.getElementById('inputLast'),
+      feedback: document.getElementById('feedback'),
+      btnNext: document.getElementById('btnNext'),
+      btnFinish: document.getElementById('btnFinish'),
+      btnSkip: document.getElementById('btnSkip'),
+      btnRestart: document.getElementById('btnRestart'),
+      btnStart: document.getElementById('btnStart'),
+      readyPanel: document.getElementById('readyPanel'),
+      readyClock: document.getElementById('readyClock'),
+      score: document.getElementById('statScore'),
+      correct: document.getElementById('statCorrect'),
+      streak: document.getElementById('statStreak'),
+      acc: document.getElementById('statAcc'),
+      bar: document.getElementById('progressBar'),
+      pText: document.getElementById('progressText'),
+      pMode: document.getElementById('progressMode'),
+      qLabel: document.getElementById('qLabel'),
+      timer: document.getElementById('timer'),
+      quizBody: document.getElementById('quizBody'),
+      quizHead: document.getElementById('quizCardHead'),
+      resultPanel: document.getElementById('resultPanel'),
+      resultScore: document.getElementById('resultScore'),
+      resultTitle: document.getElementById('resultTitle'),
+      resultDesc: document.getElementById('resultDesc'),
+      resCorrect: document.getElementById('resCorrect'),
+      resAcc: document.getElementById('resAcc'),
+      resStreak: document.getElementById('resStreak'),
+      form: document.getElementById('answerForm'),
+      saveForm: document.getElementById('saveForm'),
+      inputName: document.getElementById('inputName'),
+      btnSaveScore: document.getElementById('btnSaveScore'),
+      saveNote: document.getElementById('saveNote'),
+      boardList: document.getElementById('boardList'),
+      boardEmpty: document.getElementById('boardEmpty'),
+      boardModeNote: document.getElementById('boardModeNote'),
+      boardStatus: document.getElementById('boardStatus'),
+      boardOnlineBadge: document.getElementById('boardOnlineBadge'),
+      btnRefreshBoard: document.getElementById('btnRefreshBoard'),
+      lowScoreModal: document.getElementById('lowScoreModal'),
+      btnLowScore: document.getElementById('btnLowScore')
+    };
+    function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+    function rangeForLevel(){
+      if(level==='medium') return [20,700];
+      if(level==='hard') return [700,1000];
+      return [20,1000];
+    }
+    function levelLabel(){ return level==='medium' ? S('levelMediumName') : (level==='hard' ? S('levelHardName') : S('levelCampur')); }
+    function modeLabel(){ if(mode==='latihan') return S('modeFreeName'); return mode==='3+2' ? '3+2' : (mode==='5' ? S('mode5Name') : S('mode3Name')); }
+    function newProblem(){
+      var r = rangeForLevel();
+      var total = randInt(r[0], r[1]);
+      var cap = (quizCap === 'campur') ? CAPS[randInt(0, CAPS.length-1)] : quizCap;
+      if(total <= cap) total = cap + randInt(5,80);
+      if(total>1000) total = 1000;
+      var full = Math.floor(total/cap);
+      var rem = total % cap;
+      var need = rem===0 ? full : full+1;
+      var lastFill = rem===0 ? cap : rem;
+      return { total:total, cap:cap, full:full, rem:rem, hanpa:rem, need:need, lastFill:lastFill };
+    }
+    function fmt(n){ return fmtID(n); }
+    function fmtPoints(n){ return (Math.round(n*10)/10).toLocaleString(curLocale(),{maximumFractionDigits:1}); }
+    function fmtClock(ms){
+      if(ms<0) ms=0;
+      var t=ms/1000, m=Math.floor(t/60), s=t-m*60;
+      if(t>=20) return m+':'+('0'+Math.floor(s)).slice(-2);
+      var str=s.toFixed(1).replace('.',(1.5).toLocaleString(curLocale()).charAt(1));
+      if(s<10) str='0'+str;
+      return m+':'+str;
+    }
+    function isHard(p){ return p.total>=HARD_MIN; }
+    function pointsFor(p){ return isHard(p) ? BASE_POINTS*HARD_MULT : BASE_POINTS; }
+    function renderDots(cap, highlight){
+      el.dots.innerHTML='';
+      for(var i=0;i<cap;i++){
+        var d=document.createElement('div');
+        d.className='q-dot' + (highlight!=null ? (i<highlight ? ' filled' : ' empty-hint') : '');
+        el.dots.appendChild(d);
+      }
+    }
+    function buildSteps(p){
+      var steps=[]; var tens=Math.floor(p.full/10)*10; var remaining=p.total;
+      if(tens>=10){ var prod=p.cap*tens; steps.push(S('stepLine',{cap:p.cap,n:tens,prod:fmt(prod),left:fmt(remaining-prod)})); remaining=remaining-prod; }
+      var restFull=p.full-tens;
+      if(restFull>0){ steps.push(S('stepLine',{cap:p.cap,n:restFull,prod:fmt(p.cap*restFull),left:p.rem})); }
+      else if(tens===0 && p.full>0){ steps.push(S('stepLine',{cap:p.cap,n:p.full,prod:fmt(p.cap*p.full),left:p.rem})); }
+      if(p.rem===0){ steps.push(S('stepExact')); } else { steps.push(S('stepRem',{rem:p.rem})); }
+      return steps;
+    }
+    function showFeedback(ok,p,userBoxes,userLast,pts){
+      var steps=buildSteps(p);
+      var resultLine = S(p.rem===0 ? 'resultLineExact' : 'resultLineRem', {full:p.full, hanpa:p.hanpa});
+      var stepsHtml='<div class="steps"><div class="steps-title">'+S('stepsTitle')+'</div><ol>'+steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><div class="result-line">'+resultLine+'</div></div>';
+      if(ok){
+        var praises=I18N[LANG].praises;
+        el.feedback.className='feedback show ok';
+        el.feedback.innerHTML='<h3>'+praises[randInt(0,praises.length-1)]+'</h3><p>'+S('okLine',{total:fmt(p.total),cap:p.cap,full:p.full,hanpa:p.hanpa})+'</p>'
+          +'<p style="margin-top:8px;font-weight:800">'+S('pointsLine',{pts:fmtPoints(pts)})+(isHard(p)?S('hardBonus'):'')+'</p>'
+          +stepsHtml+'<p style="margin-top:10px;font-size:12.5px;font-weight:700">'+S('autoNext')+'</p>';
+      } else {
+        var parts=[];
+        if(userBoxes!==p.full) parts.push(S('boxesPart',{full:p.full,yours:(isNaN(userBoxes)?'—':userBoxes)}));
+        if(userLast!==p.hanpa) parts.push(S('hanpaPart',{hanpa:p.hanpa,yours:(isNaN(userLast)?'—':userLast)}));
+        if(parts.length===0) parts.push(S('answerPart',{full:p.full,hanpa:p.hanpa}));
+        el.feedback.className='feedback show no';
+        el.feedback.innerHTML='<h3>'+S('notQuite')+'</h3><p>'+parts.join(' • ')+'.</p>'+stepsHtml;
+      }
+      renderDots(p.cap, p.rem===0 ? p.cap : p.hanpa);
+    }
+    function updateStats(){
+      el.score.textContent=fmtPoints(state.points);
+      el.correct.textContent=state.correctCount;
+      el.streak.textContent=state.streak+' 🔥';
+      el.acc.textContent=state.answered===0?'—':Math.round(state.correctCount/state.answered*100)+'%';
+      el.pMode.textContent=S('progressMode',{mode:modeLabel(),level:levelLabel()});
+      if(state.phase==='playing') el.pText.textContent=S('progressQuestion',{n:Math.max(state.qNum,1)});
+      else if(state.phase==='done') el.pText.textContent=S('progressDone');
+      else el.pText.textContent=S('progressReady');
+    }
+    function renderClock(){
+      if(isLatihan()){
+        el.timer.textContent=S('timerFree');
+        el.timer.classList.remove('low');
+        el.bar.style.width='100%';
+        return;
+      }
+      var left = state.phase==='playing' ? Math.max(0, state.endAt - Date.now()) : state.timeLeft;
+      state.timeLeft = left;
+      el.timer.textContent='⏱ '+fmtClock(left);
+      el.timer.classList.toggle('low', state.phase==='playing' && left<=30000);
+      el.bar.style.width=Math.max(0,Math.round(left/gameMs()*100))+'%';
+    }
+    function startClock(){
+      stopClock();
+      if(isLatihan()){ renderClock(); return; }
+      state.endAt = Date.now() + state.timeLeft;
+      state.clockInt = setInterval(function(){
+        renderClock();
+        if(state.phase==='playing' && state.endAt - Date.now() <= 0){ endGame(); }
+      },100);
+      renderClock();
+    }
+    function stopClock(){ if(state.clockInt){ clearInterval(state.clockInt); state.clockInt=null; } }
+    function addIncrement(){
+      if(mode!=='3+2' || state.phase!=='playing') return;
+      state.endAt += INCREMENT_MS;
+      renderClock();
+    }
+    function clearAutoAdvance(){
+      if(state.autoTimer){ clearTimeout(state.autoTimer); state.autoTimer=null; }
+    }
+    function loadQuestion(){
+      clearAutoAdvance();
+      state.qNum++;
+      state.current=newProblem(); state.checked=false; var p=state.current;
+      el.total.textContent=fmt(p.total); el.cap.textContent=p.cap;
+      el.formula.textContent=S('quizFormula',{total:fmt(p.total),cap:p.cap});
+      el.qLabel.textContent=S('questionN',{n:state.qNum});
+      el.boxes.value=''; el.last.value=''; el.boxes.className=''; el.last.className='';
+      el.boxes.disabled=false; el.last.disabled=false;
+      el.feedback.className='feedback'; el.feedback.innerHTML='';
+      el.btnSkip.hidden=false; el.btnNext.hidden=true;
+      if(el.btnFinish) el.btnFinish.hidden = !isLatihan();
+      renderDots(p.cap,null); updateStats();
+    }
+    function finishAnswer(ok,ub,ul){
+      if(state.phase!=='playing') return;
+      clearAutoAdvance();
+      var p=state.current;
+      el.boxes.classList.toggle('correct',ub===p.full); el.boxes.classList.toggle('wrong',ub!==p.full);
+      el.last.classList.toggle('correct',ul===p.hanpa); el.last.classList.toggle('wrong',ul!==p.hanpa);
+      el.boxes.disabled=true; el.last.disabled=true;
+      state.answered++;
+      var pts=0;
+      if(ok){
+        pts=pointsFor(p);
+        state.points=Math.round((state.points+pts)*10)/10;
+        state.correctCount++; state.streak++;
+        if(state.streak>state.bestStreak) state.bestStreak=state.streak;
+      } else { state.streak=0; }
+      state.checked=true;
+      addIncrement();
+      showFeedback(ok,p,ub,ul,pts);
+      el.btnSkip.hidden=true; el.btnNext.hidden=false;
+      el.btnNext.textContent=S('nextBtn');
+      updateStats();
+      if(ok){
+        // Jawaban benar → otomatis ganti soal setelah jeda singkat buat lihat feedback + poinnya.
+        state.autoTimer=setTimeout(function(){ state.autoTimer=null; if(state.phase==='playing' && state.checked) nextQuestion(); }, 1000);
+      }
+    }
+    function checkAnswer(){
+      if(state.phase!=='playing' || state.checked) return;
+      var ub=parseInt(el.boxes.value,10); var ul=parseInt(el.last.value,10);
+      if(isNaN(ub)||isNaN(ul)){ el.feedback.className='feedback show no'; el.feedback.innerHTML='<h3>'+S('fillBothTitle')+'</h3><p>'+S('fillBothBody')+'</p>'; return; }
+      var p=state.current; finishAnswer(ub===p.full && ul===p.hanpa, ub, ul);
+    }
+    function tryAutoCheck(){
+      if(state.phase!=='playing' || state.checked || !state.current) return;
+      if(el.boxes.value==='' || el.last.value==='') return;
+      var ub=parseInt(el.boxes.value,10); var ul=parseInt(el.last.value,10);
+      if(isNaN(ub)||isNaN(ul)) return;
+      var p=state.current;
+      el.boxes.classList.toggle('correct',ub===p.full);
+      el.last.classList.toggle('correct',ul===p.hanpa);
+      if(ub===p.full && ul===p.hanpa){ finishAnswer(true,ub,ul); }
+    }
+    function nextQuestion(){
+      if(state.phase!=='playing') return;
+      clearAutoAdvance();
+      loadQuestion();
+    }
+    function skipQuestion(){
+      if(state.phase!=='playing' || state.checked) return;
+      var p=state.current; state.answered++; state.streak=0; state.checked=true;
+      el.boxes.value=p.full; el.last.value=p.hanpa; el.boxes.disabled=true; el.last.disabled=true;
+      addIncrement();
+      showFeedback(false,p,NaN,NaN,0);
+      var h=el.feedback.querySelector('h3'); if(h) h.textContent=S('skippedTitle');
+      el.btnSkip.hidden=true; el.btnNext.hidden=false;
+      el.btnNext.textContent=S('nextBtn');
+      updateStats();
+    }
+    function renderResultTexts(){
+      var c=state.correctCount;
+      var titles=I18N[LANG].resultTitles;
+      el.resultTitle.textContent = c>=15 ? titles[0] : (c>=10 ? titles[1] : (c>=6 ? titles[2] : (c>=3 ? titles[3] : titles[4])));
+      if(isLatihan()){
+        el.resultDesc.textContent=S('descPractice',{c:c,a:state.answered,level:levelLabel()});
+      } else {
+        el.resultDesc.textContent=S('descTimed',{c:c,a:state.answered,mode:modeLabel(),level:levelLabel()});
+      }
+    }
+    function endGame(){
+      if(state.phase!=='playing') return;
+      var latihan = isLatihan();
+      state.phase='done'; if(!latihan) state.timeLeft=0;
+      stopClock(); clearAutoAdvance();
+      if(latihan){ el.timer.textContent=S('timerFree'); el.bar.style.width='100%'; }
+      else { el.timer.textContent='⏱ 0:00'; el.bar.style.width='0%'; }
+      el.timer.classList.remove('low');
+      el.quizBody.style.display='none'; el.quizHead.style.display='none';
+      el.resultPanel.classList.add('show');
+      el.resultScore.textContent=fmtPoints(state.points);
+      el.resCorrect.textContent=state.correctCount;
+      el.resAcc.textContent=state.answered===0?'—':Math.round(state.correctCount/state.answered*100)+'%';
+      el.resStreak.textContent=state.bestStreak;
+      renderResultTexts();
+      if(el.saveForm) el.saveForm.style.display = latihan ? 'none' : '';
+      state.saved=false;
+      el.btnSaveScore.disabled=false; el.btnSaveScore.textContent=S('saveBtn');
+      el.saveNote.textContent='';
+      el.saveNote.className='save-note';
+      updateStats();
+      window.scrollTo({top:0,behavior:'smooth'});
+      // Skor di bawah 2000 di mode berbatas waktu → pop-up ejekan ramah (latihan bebas, tanpa pop-up)
+      if(!latihan && state.points < 2000 && el.lowScoreModal){
+        el.lowScoreModal.classList.add('show');
+        if(el.btnLowScore) el.btnLowScore.focus({preventScroll:true});
+      }
+    }
+    function hideLowScoreModal(){ if(el.lowScoreModal) el.lowScoreModal.classList.remove('show'); }
+    if(el.btnLowScore) el.btnLowScore.addEventListener('click', hideLowScoreModal);
+    if(el.lowScoreModal) el.lowScoreModal.addEventListener('click', function(e){ if(e.target === el.lowScoreModal) hideLowScoreModal(); });
+    function resetToReady(){
+      hideLowScoreModal();
+      stopClock(); clearAutoAdvance();
+      var keepName = el.inputName ? el.inputName.value : '';
+      state = freshState();
+      if(el.inputName) el.inputName.value = keepName;
+      el.quizBody.style.display='none'; el.quizHead.style.display='';
+      el.resultPanel.classList.remove('show');
+      el.readyPanel.hidden=false;
+      if(el.btnFinish) el.btnFinish.hidden=true;
+      if(el.saveForm) el.saveForm.style.display = isLatihan() ? 'none' : '';
+      if(isLatihan()){
+        el.readyClock.innerHTML='∞<span>'+S('readyMode',{mode:modeLabel()})+'</span>';
+        el.timer.textContent=S('timerFree');
+      } else {
+        el.readyClock.innerHTML=fmtClock(gameMs())+'<span>'+S('readyMode',{mode:modeLabel()})+'</span>';
+        el.timer.textContent='⏱ '+fmtClock(gameMs());
+      }
+      el.timer.classList.remove('low');
+      el.qLabel.textContent=S('readyShort');
+      el.bar.style.width='100%';
+      updateStats();
+    }
+    function startGame(){
+      var keepName = el.inputName.value;
+      state = freshState();
+      state.phase='playing';
+      el.inputName.value = keepName;
+      el.readyPanel.hidden=true;
+      el.resultPanel.classList.remove('show');
+      el.quizBody.style.display=''; el.quizHead.style.display='';
+      loadQuestion();
+      startClock();
+      updateStats();
+    }
+    // ===== FIREBASE / LEADERBOARD ONLINE =====
+    var firebaseConfig = { apiKey: "AIzaSyAJgc90_LSiaIQbRO2jGHZN419_0STDA54", authDomain: "kalkulator-shiwake.firebaseapp.com", projectId: "kalkulator-shiwake", storageBucket: "kalkulator-shiwake.firebasestorage.app", messagingSenderId: "371197700790", appId: "1:371197700790:web:25ff2c792023e4c68c5417" };
+    var fbApp = null;
+    var fbDb = null;
+    var fbFns = null;
+    var fbInitPromise = null;
+    function ensureFirebase(){
+      if(fbDb && fbFns) return Promise.resolve({ db: fbDb, fns: fbFns });
+      if(fbInitPromise) return fbInitPromise;
+      fbInitPromise = Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+      ]).then(function(mods){
+        var appMod = mods[0];
+        var fsMod = mods[1];
+        fbApp = appMod.initializeApp(firebaseConfig);
+        fbDb = fsMod.getFirestore(fbApp);
+        fbFns = fsMod;
+        return { db: fbDb, fns: fbFns };
+      }).catch(function(err){
+        fbInitPromise = null;
+        throw err;
+      });
+      return fbInitPromise;
+    }
+    function modeDisplay(m){
+      if(m === 'latihan') return S('modeFreeName');
+      if(m === '3+2') return '3+2';
+      if(m === '5') return S('mode5Name');
+      if(m === '3') return S('mode3Name');
+      // fallback for legacy display values
+      return m || S('mode3Name');
+    }
+    function modeBadgeText(m){
+      if(m === '3+2') return '3+2';
+      if(m === '5') return S('badge5');
+      return S('badge3');
+    }
+    function levelDisplay(l){
+      if(!l) return S('levelCampur');
+      var low = String(l).toLowerCase();
+      if(low === 'medium') return S('levelMediumName');
+      if(low === 'hard') return S('levelHardName');
+      if(low === 'campur') return S('levelCampur');
+      return l;
+    }
+    function fmtDate(ts){
+      try{
+        var d = null;
+        if(!ts) return '';
+        if(typeof ts.toDate === 'function') d = ts.toDate();
+        else if(ts.seconds) d = new Date(ts.seconds * 1000);
+        else if(ts instanceof Date) d = ts;
+        else d = new Date(ts);
+        if(!d || isNaN(d.getTime())) return '';
+        return d.toLocaleDateString(curLocale(), { day:'numeric', month:'short', year:'numeric' });
+      }catch(e){ return ''; }
+    }
+    function updateBoardStatus(){
+      var type, msg;
+      if(boardError){ type='error'; msg=S('statusError'); }
+      else if(boardLoading || !boardLoaded){ type='loading'; msg=S('statusLoading'); }
+      else if(board.length){
+        var disp = getDisplayBoard();
+        if(disp.deduplicated){ type='ok'; msg=S('statusTopN',{n:disp.list.length,total:board.length}); }
+        else { type='ok'; msg=S('statusTopAll',{n:board.length}); }
+      } else { type='ok'; msg=S('statusEmptyBoard'); }
+      if(el.boardStatus){
+        el.boardStatus.textContent = msg || '';
+        el.boardStatus.className = 'board-status' + (type === 'error' ? ' error' : '');
+        el.boardStatus.style.display = msg ? '' : 'none';
+      }
+      if(el.boardOnlineBadge){
+        if(type === 'loading'){
+          el.boardOnlineBadge.textContent = S('badgeLoading');
+          el.boardOnlineBadge.className = 'board-online loading';
+        } else if(type === 'error'){
+          el.boardOnlineBadge.textContent = S('badgeOffline');
+          el.boardOnlineBadge.className = 'board-online offline';
+        } else {
+          el.boardOnlineBadge.textContent = S('badgeOnline');
+          el.boardOnlineBadge.className = 'board-online';
+        }
+      }
+    }
+    function scoreOf(en){
+      return (typeof en.score === 'number') ? en.score : (typeof en.points === 'number' ? en.points : 0);
+    }
+    function getDisplayBoard(){
+      if(board.length <= 20){
+        return { list: board.slice(0,20), deduplicated: false };
+      }
+      var bestByName = {};
+      board.forEach(function(en){
+        var rawName = (en.name == null ? '' : String(en.name));
+        var key = rawName.trim().toLowerCase();
+        if(!key) key = 'tanpa nama';
+        var existing = bestByName[key];
+        if(!existing || scoreOf(en) > scoreOf(existing)){
+          bestByName[key] = en;
+        }
+      });
+      var unique = Object.keys(bestByName).map(function(k){ return bestByName[k]; });
+      unique.sort(function(a,b){ return scoreOf(b) - scoreOf(a); });
+      return { list: unique.slice(0,20), deduplicated: true };
+    }
+    function renderBoard(highlightId){
+      el.boardList.innerHTML='';
+      if(boardError){
+        el.boardEmpty.style.display = 'none';
+        if(el.boardModeNote) el.boardModeNote.hidden = true;
+        return;
+      }
+      var display = getDisplayBoard();
+      if(el.boardModeNote) el.boardModeNote.hidden = !display.deduplicated;
+      el.boardEmpty.style.display = board.length ? 'none' : '';
+      if(!board.length && boardLoaded){
+        el.boardEmpty.textContent = S('boardEmptyLoaded');
+      }
+      display.list.forEach(function(en,i){
+        var li=document.createElement('li');
+        li.className='board-row'+(en.id===highlightId?' new':'');
+        if(en.id===highlightId) li.id='boardNewEntry';
+        var rank=document.createElement('span'); rank.className='board-rank'; rank.textContent=(i+1)+'.';
+        var main=document.createElement('div'); main.className='board-main';
+        var nm=document.createElement('div'); nm.className='board-name'; nm.textContent=en.name || S('noName');
+        var meta=document.createElement('div'); meta.className='board-meta';
+        var correctVal = (typeof en.correct === 'number') ? en.correct : 0;
+        var totalVal = (typeof en.total === 'number') ? en.total : (typeof en.answered === 'number' ? en.answered : 0);
+        var dateStr = fmtDate(en.ts);
+        var metaParts = [];
+        metaParts.push(S('metaCorrect',{c:correctVal,t:totalVal}));
+        metaParts.push(S('levelMeta',{l:levelDisplay(en.level)}));
+        if(dateStr) metaParts.push(dateStr);
+        meta.textContent = metaParts.join(' • ');
+        main.appendChild(nm); main.appendChild(meta);
+        var scoreVal = (typeof en.score === 'number') ? en.score : (typeof en.points === 'number' ? en.points : 0);
+        var right=document.createElement('div'); right.className='board-right';
+        var sc=document.createElement('div'); sc.className='board-score'; sc.textContent=fmtPoints(scoreVal);
+        var sm=document.createElement('small'); sm.textContent=S('pointsUnit'); sc.appendChild(sm);
+        var badge=document.createElement('span'); badge.className='board-mode'; badge.textContent=modeBadgeText(en.mode);
+        right.appendChild(sc); right.appendChild(badge);
+        li.appendChild(rank); li.appendChild(main); li.appendChild(right);
+        el.boardList.appendChild(li);
+      });
+    }
+    function fetchLeaderboard(highlightId){
+      boardLoading = true; updateBoardStatus();
+      return ensureFirebase().then(function(ctx){
+        var db = ctx.db; var fns = ctx.fns;
+        var q = fns.query(fns.collection(db,'scores'), fns.orderBy('score','desc'), fns.limit(100));
+        return fns.getDocs(q);
+      }).then(function(snap){
+        board = [];
+        snap.forEach(function(doc){
+          var d = doc.data() || {};
+          board.push({ id: doc.id, name: d.name, score: d.score, correct: d.correct, total: d.total, mode: d.mode, level: d.level, ts: d.ts });
+        });
+        boardLoaded = true;
+        boardError = null;
+        boardLoading = false;
+        updateBoardStatus();
+        renderBoard(highlightId || null);
+        if(highlightId){
+          var newEl = document.getElementById('boardNewEntry');
+          if(newEl) newEl.scrollIntoView({ block:'nearest', behavior:'smooth' });
+        }
+      }).catch(function(err){
+        // eslint-disable-next-line no-console
+        console.warn('Leaderboard online gagal dimuat', err);
+        boardError = err;
+        boardLoaded = false;
+        boardLoading = false;
+        updateBoardStatus();
+        el.boardList.innerHTML='';
+        el.boardEmpty.style.display='none';
+        if(el.boardModeNote) el.boardModeNote.hidden = true;
+      });
+    }
+    function saveScore(e){
+      e.preventDefault();
+      if(mode==='latihan') return;
+      if(state.phase!=='done' || state.saved) return;
+      var name = el.inputName.value.replace(/\s+/g,' ').trim().slice(0,20);
+      if(!name) name=S('noName');
+      var payloadScore = Math.round(state.points*10)/10;
+      var payloadCorrect = state.correctCount|0;
+      var payloadTotal = state.answered|0;
+      var payloadMode = mode; // '3' | '5' | '3+2' — persis yang diminta rules
+      var payloadLevel = level; // 'campur' | 'medium' | 'hard'
+      el.btnSaveScore.disabled = true;
+      el.btnSaveScore.textContent = S('saving');
+      el.saveNote.className = 'save-note';
+      el.saveNote.textContent = S('saveSending');
+      ensureFirebase().then(function(ctx){
+        var db = ctx.db; var fns = ctx.fns;
+        var data = {
+          name: name,
+          score: payloadScore,
+          correct: payloadCorrect,
+          total: payloadTotal,
+          mode: payloadMode,
+          level: payloadLevel,
+          ts: fns.serverTimestamp()
+        };
+        return fns.addDoc(fns.collection(db,'scores'), data);
+      }).then(function(docRef){
+        state.saved = true;
+        el.btnSaveScore.disabled = true;
+        el.btnSaveScore.textContent = S('savedBtn');
+        el.saveNote.className = 'save-note';
+        el.saveNote.textContent = S('saveOk');
+        return fetchLeaderboard(docRef && docRef.id ? docRef.id : null);
+      }).catch(function(err){
+        console.warn('Gagal simpan skor online', err);
+        el.btnSaveScore.disabled = false;
+        el.btnSaveScore.textContent = S('retryBtn');
+        el.saveNote.className = 'save-note error';
+        el.saveNote.textContent = S('saveFail');
+      });
+    }
+    el.boxes.addEventListener('input',tryAutoCheck);
+    el.last.addEventListener('input',tryAutoCheck);
+    el.btnNext.addEventListener('click',nextQuestion);
+    if(el.btnFinish) el.btnFinish.addEventListener('click', function(){ if(isLatihan() && state.phase==='playing') endGame(); });
+    el.btnSkip.addEventListener('click',skipQuestion);
+    el.btnRestart.addEventListener('click',resetToReady);
+    el.btnStart.addEventListener('click',startGame);
+    el.saveForm.addEventListener('submit',saveScore);
+    if(el.btnRefreshBoard) el.btnRefreshBoard.addEventListener('click', function(){ fetchLeaderboard(null); });
+    var tabQuizEl = document.getElementById('tabQuiz');
+    if(tabQuizEl) tabQuizEl.addEventListener('click', function(){ if(!boardLoaded) fetchLeaderboard(null); });
+    // Muat leaderboard online saat halaman dibuka — gagal pun kuis tetap jalan offline
+    fetchLeaderboard(null);
+    el.form.addEventListener('submit',function(e){ e.preventDefault(); if(state.phase!=='playing') return; if(!state.checked) checkAnswer(); else nextQuestion(); });
+    document.querySelectorAll('.pill[data-mode]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('.pill[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+        btn.setAttribute('aria-pressed','true'); mode=btn.getAttribute('data-mode'); resetToReady();
+      });
+    });
+    document.querySelectorAll('.pill[data-level]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('.pill[data-level]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+        btn.setAttribute('aria-pressed','true'); level=btn.getAttribute('data-level'); resetToReady();
+      });
+    });
+    var quizCapInfo = document.getElementById('quizCapInfo');
+    var quizCustomCap = document.getElementById('quizCustomCap');
+    function updateQuizCapInfo(){
+      if(!quizCapInfo) return;
+      if(quizCap === 'campur'){
+        quizCapInfo.innerHTML = S('capInfoRandom');
+      } else {
+        quizCapInfo.innerHTML = S('capInfoNum', {cap: quizCap, def: (quizCap === 20 ? S('defaultWord') : '')});
+      }
+    }
+    function setQuizCapPillsActive(matchFn){
+      document.querySelectorAll('.pill[data-quiz-cap]').forEach(function(b){
+        b.setAttribute('aria-pressed', matchFn(b.getAttribute('data-quiz-cap')) ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('.pill[data-quiz-cap]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var v = btn.getAttribute('data-quiz-cap');
+        quizCap = (v === 'campur') ? 'campur' : parseInt(v,10);
+        if(quizCustomCap) quizCustomCap.value = '';
+        setQuizCapPillsActive(function(x){ return x === v; });
+        updateQuizCapInfo();
+        resetToReady();
+      });
+    });
+    function applyQuizCustomCap(){
+      if(!quizCustomCap) return;
+      var v = parseInt(quizCustomCap.value,10);
+      if(isNaN(v) || v < 2){ quizCustomCap.focus(); return; }
+      quizCap = v;
+      setQuizCapPillsActive(function(x){ return parseInt(x,10) === v; });
+      updateQuizCapInfo();
+      resetToReady();
+    }
+    var btnQuizCustomCap = document.getElementById('btnQuizCustomCap');
+    if(btnQuizCustomCap) btnQuizCustomCap.addEventListener('click', applyQuizCustomCap);
+    if(quizCustomCap) quizCustomCap.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); applyQuizCustomCap(); } });
+    function applyQuizLang(){
+      var mp;
+      mp=document.querySelector('.pill[data-mode="3"]'); if(mp) mp.innerHTML=S('mode3Pill');
+      mp=document.querySelector('.pill[data-mode="5"]'); if(mp) mp.innerHTML=S('mode5Pill');
+      mp=document.querySelector('.pill[data-mode="3+2"]'); if(mp) mp.innerHTML=S('mode32Pill');
+      mp=document.querySelector('.pill[data-mode="latihan"]'); if(mp) mp.innerHTML=S('modeFreePill');
+      mp=document.querySelector('.pill[data-level="campur"]'); if(mp) mp.innerHTML=S('lvlMixedPill');
+      mp=document.querySelector('.pill[data-level="medium"]'); if(mp) mp.innerHTML=S('lvlMediumPill');
+      mp=document.querySelector('.pill[data-level="hard"]'); if(mp) mp.innerHTML=S('lvlHardPill');
+      mp=document.querySelector('.pill[data-quiz-cap="campur"]'); if(mp) mp.innerHTML=S('randomCapPill');
+      var lb=document.getElementById('labelBoxes'); if(lb) lb.innerHTML=S('labelBoxes')+' <small>'+S('labelBoxesSmall')+'</small>';
+      var ll=document.getElementById('labelLast'); if(ll) ll.innerHTML=S('labelHanpa')+' <small>'+S('labelHanpaSmall')+'</small>';
+      updateQuizCapInfo();
+      if(state.phase==='ready'){
+        resetToReady();
+        if(!state.saved) el.btnSaveScore.textContent=S('saveBtn');
+      } else {
+        updateStats();
+        renderClock();
+        if(state.phase==='playing' && state.current){
+          el.formula.textContent=S('quizFormula',{total:fmt(state.current.total),cap:state.current.cap});
+          el.qLabel.textContent=S('questionN',{n:state.qNum});
+          if(state.checked) el.btnNext.textContent=S('nextBtn');
+        }
+        if(state.phase==='done'){
+          renderResultTexts();
+          el.btnSaveScore.textContent = state.saved ? S('savedBtn') : S('saveBtn');
+        }
+      }
+      updateBoardStatus();
+      renderBoard(null);
+    }
+    window.__shiwakeLangHook = applyQuizLang;
+    updateQuizCapInfo();
+    resetToReady();
+    applyQuizLang();
+  })();
+</script>
+</body>
+</html>
